@@ -362,17 +362,10 @@ describe('the hero', () => {
     expect(thread.beats[0]!.at).toBe(hour)
   })
 
-  it('says what Incillum does, in the present tense, and keeps the decisions a person’s', () => {
-    expect(hero.lede).toMatch(/The decisions stay yours\.$/)
-    expect(hero.lede).not.toMatch(/being built|will be/i)
-    // Short, by the owner's call: two sentences, one breath.
-    expect(hero.lede.split(/(?<=\.)\s+/)).toHaveLength(2)
-    expect(hero.lede.length).toBeLessThan(120)
-  })
-
-  it('promises no confirmation email', () => {
-    expect(hero.assurance.toLowerCase()).not.toContain('check your inbox')
-    expect(hero.assurance).toMatch(/no newsletter/i)
+  it('describes the proposed evaluation and its audience', () => {
+    expect(hero.lede).toMatch(/building Charlie/)
+    expect(hero.lede).toMatch(/past RFQ/)
+    expect(hero.assurance).toMatch(/founder-assisted/)
   })
 })
 
@@ -1100,11 +1093,11 @@ describe('data and trust', () => {
     const training = trust.commitments.find(
       (commitment) => commitment.glyph === 'training',
     )!
-    expect(training.body).toMatch(/never used to train or fine-tune a model/)
+    expect(training.body).toMatch(/data-use terms/)
     const sending = trust.commitments.find(
       (commitment) => commitment.glyph === 'sending',
     )!
-    expect(sending.body).toMatch(/until a person approves it/)
+    expect(sending.body).toMatch(/internal draft/)
   })
 
   it('carries no state labels, and claims nothing', () => {
@@ -1126,19 +1119,19 @@ describe('questions', () => {
   })
 
   it('puts every outward step behind a person’s approval', () => {
-    expect(answer(/send quotations/)).toMatch(/^Not by itself\./)
-    expect(answer(/send quotations/)).toMatch(/approves/)
-    expect(answer(/suppliers/)).toMatch(/^Only with your approval\./)
-    expect(answer(/suppliers/)).toMatch(/until a person approves/)
+    expect(answer(/send quotations/)).toMatch(/internal draft/)
+    expect(answer(/send quotations/)).toMatch(/normal process/)
+    expect(answer(/suppliers/)).toMatch(/being tested/)
+    expect(answer(/suppliers/)).toMatch(/does not contact suppliers/)
   })
 
   it('reads the commitments from where they already live', () => {
-    expect(answer(/train/)).toContain(access.decided.body)
+    expect(answer(/train/)).toMatch(/data-use terms/)
     expect(answer(/early access/)).toBe(earlyAccess.next)
   })
 
   it('asks about systems rather than naming any', () => {
-    expect(answer(/systems/)).toMatch(/form asks/)
+    expect(answer(/systems/)).toMatch(/agreed sources/)
   })
 
   it('claims nothing, names no system and spends no motto', () => {
@@ -1323,12 +1316,16 @@ describe('Charlie', () => {
     }
     // Nothing outward is on its own, and everything that is outward waits.
     const [alone, asks] = limits.columns
-    expect(alone!.items.join(' ')).not.toMatch(/\b(send|sends|call|calls|commit|commits)\b/i)
+    expect(alone!.items.join(' ')).not.toMatch(
+      /\b(send|sends|call|calls|commit|commits)\b/i,
+    )
     expect(asks!.items.join(' ')).toMatch(/Sends a request to a supplier/)
     expect(asks!.items.join(' ')).toMatch(/Calls a supplier/)
     expect(asks!.items.join(' ')).toMatch(/Sends the quotation/)
     // The page writes no figure of its own: the channel's come from the night.
-    expect(JSON.stringify(charlie.agent)).not.toMatch(/EUR|\d+(\.\d+)?\s?%|\d+\.\d{2}|\d,\d{3}/)
+    expect(JSON.stringify(charlie.agent)).not.toMatch(
+      /EUR|\d+(\.\d+)?\s?%|\d+\.\d{2}|\d,\d{3}/,
+    )
     // The channel plays `charlie.scene`, whose every token the channel can fill.
     for (const message of charlie.scene.messages) {
       expect(fill(message.text), message.at).not.toMatch(/\{|\}/)
@@ -1346,9 +1343,11 @@ describe('Charlie', () => {
     )
     expect(page).not.toContain('steps.items')
     expect(page).not.toContain('cp-step')
-    for (const section of ['CharlieConversation', 'CharlieReach', 'CharlieLimits']) {
+    for (const section of ['CharlieConversation']) {
       expect(page, section).toContain(`<${section} />`)
     }
+    expect(page).not.toContain('<CharlieReach />')
+    expect(page).not.toContain('<CharlieLimits />')
   })
 
   it('carries no state labels, claims nothing, names no ERP or mail client, and spends no motto', () => {
@@ -1481,15 +1480,22 @@ describe('the showcase', () => {
 
   it('keeps every outward step behind a person, and claims nothing', () => {
     expect(showcase.approval.body).toMatch(/until a person approves/)
-    expect(showcase.approval.actions.map((action) => action.kind)).toEqual(['ask', 'tell', 'call'])
+    expect(showcase.approval.actions.map((action) => action.kind)).toEqual([
+      'ask',
+      'tell',
+      'call',
+    ])
     claimsNothing(showcase)
   })
 
   it('marks every file it draws with a kind the file marks know', () => {
     const kinds = new Set(['pdf', 'sheet', 'doc', 'drawing', 'mail', 'archive'])
-    for (const tile of showcase.sources.tiles) expect(kinds.has(tile.kind), tile.key).toBe(true)
-    for (const file of showcase.approval.files) expect(kinds.has(file.kind), file.label).toBe(true)
-    for (const item of trust.diagram.data) expect(kinds.has(item.kind), item.label).toBe(true)
+    for (const tile of showcase.sources.tiles)
+      expect(kinds.has(tile.kind), tile.key).toBe(true)
+    for (const file of showcase.approval.files)
+      expect(kinds.has(file.kind), file.label).toBe(true)
+    for (const item of trust.diagram.data)
+      expect(kinds.has(item.kind), item.label).toBe(true)
   })
 })
 
@@ -1509,7 +1515,9 @@ describe('the people in the example', () => {
       const svg = portrait(person)
       expect(svg, key).toMatch(/^<svg /)
       expect(svg, key).not.toMatch(/<script|onload|onclick|foreignObject|href=/i)
-      expect(person.portrait, key).toBe(`/people/${key === 'director' ? 'james' : key === 'sales' ? 'sara' : key === 'buyer' ? 'marta' : 'tomas'}.svg`)
+      expect(person.portrait, key).toBe(
+        `/people/${key === 'director' ? 'james' : key === 'sales' ? 'sara' : key === 'buyer' ? 'marta' : 'tomas'}.svg`,
+      )
     }
   })
 
@@ -1517,7 +1525,9 @@ describe('the people in the example', () => {
     expect(charlie.scene.people.director).toBe(people.director)
     expect(charlie.scene.people.sales).toBe(people.sales)
     expect(people.director.name).toBe('James')
-    expect(charlie.scene.messages.find((message) => message.decided)?.decided).toContain(people.director.name)
+    expect(charlie.scene.messages.find((message) => message.decided)?.decided).toContain(
+      people.director.name,
+    )
   })
 
   it('are only the example’s: no surname of a customer, no company, no address', () => {
@@ -1528,7 +1538,9 @@ describe('the people in the example', () => {
 
 describe('the questions', () => {
   it('has a unique key for each, and a first sentence that is the answer', () => {
-    expect(new Set(questions.items.map((item) => item.key)).size).toBe(questions.items.length)
+    expect(new Set(questions.items.map((item) => item.key)).size).toBe(
+      questions.items.length,
+    )
     for (const item of questions.items) {
       const lead = item.answer.split(/(?<=[.?!])\s+/)[0] ?? ''
       expect(lead, item.key).toMatch(/[.?!]$/)
@@ -1550,15 +1562,15 @@ describe('the questions', () => {
  */
 describe('trust, drawn', () => {
   it('says the boundary in its headline, and describes the drawing in full', () => {
-    expect(trust.headline).toBe('Nothing leaves without you.')
-    expect(trust.diagram.label).toMatch(/only way out is a person’s approval/)
-    expect(trust.diagram.label).toMatch(/train a model/)
+    expect(trust.headline).toBe('Know how your data is handled.')
+    expect(trust.diagram.label).toMatch(/Illustrative workflow/)
+    expect(trust.diagram.label).toMatch(/before any case is shared/)
   })
 
   it('keeps six commitments, and the approval boundary in its own words', () => {
     expect(trust.commitments).toHaveLength(6)
     expect(trust.commitments.map((commitment) => commitment.body)).toContain(
-      'No quotation, request or document is sent, and no price committed, until a person approves it.',
+      'The first evaluation prepares an internal draft for a person to review.',
     )
   })
 
@@ -1647,7 +1659,7 @@ describe('the film under the hero', () => {
   })
 
   it('opens on a sentence that names what it follows', () => {
-    expect(glass.reel.licence).toMatch(/^One request for quotation/)
+    expect(glass.reel.licence).toMatch(/^Synthetic product walkthrough/)
   })
 
   it('asks suppliers only with an approval, and does not spend the motto', () => {

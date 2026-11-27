@@ -1,8 +1,4 @@
-import {
-  CharlieConversation,
-  CharlieLimits,
-  CharlieReach,
-} from '#/components/charlie-agent.tsx'
+import { CharlieConversation } from '#/components/charlie-agent.tsx'
 import { CharlieReel } from '#/components/charlie-reel.tsx'
 import { OrbitMark } from '#/components/orbit-mark.tsx'
 import { PageFrame } from '#/components/page-frame.tsx'
@@ -57,9 +53,14 @@ export function CharliePage() {
         </Container>
       </section>
 
+      <Container>
+        <p className="cp-lede">
+          The following scenes illustrate the workflow we are building. The first
+          evaluation prepares an internal draft and does not contact suppliers or make
+          calls.
+        </p>
+      </Container>
       <CharlieConversation />
-      <CharlieReach />
-      <CharlieLimits />
 
       <section aria-labelledby="charlie-close-title" className="page-close">
         <Container>

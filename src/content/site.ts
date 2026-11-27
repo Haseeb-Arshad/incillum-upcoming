@@ -90,9 +90,9 @@ export const hero = {
    * headline still carries the breadth.
    */
   headline: 'Intelligence for commercial work.',
-  headlineStart: 'Intelligence for',
-  headlineEnd: 'commercial work.',
-  lede: 'Every request read, priced and checked the moment it lands. The decisions stay yours.',
+  headlineStart: 'Prepare component quotes',
+  headlineEnd: 'with evidence alongside.',
+  lede: 'We are building Charlie for teams quoting from RFQs, catalogues and supplier prices. Review one past RFQ with us and compare the preparation and review work with your current process.',
   invitation: 'Bring your hardest quotation.',
   storyLink: 'Follow one night of work',
   /**
@@ -134,7 +134,7 @@ export const hero = {
    * commits to further down — one promise stated twice, not two promises.
    */
   assurance:
-    'A conversation, then one real case alongside your team. No payment. No newsletter.',
+    'Early evaluation, founder-assisted. We will discuss the scope before you share a case.',
 } as const
 
 /**
@@ -783,7 +783,7 @@ export const home = {
   nav: { how: 'The case', trust: 'Trust', questions: 'Questions', contact: 'Contact' },
   /** The way back up, at the end of the footer's links: not a section, so not in `nav`. */
   top: 'Back to top',
-  cta: 'Request early access',
+  cta: 'Review one past RFQ',
   emailPlaceholder: 'Your work email',
 
   matrix: {
@@ -866,8 +866,7 @@ export const home = {
   },
 
   title: seoCopy.title,
-  description:
-    'Every request for quotation read, priced and checked the moment it lands, with the decisions left to a person. Request early access.',
+  description: 'Help shape Charlie for component quotations with a past RFQ.',
 } as const
 
 /**
@@ -1006,8 +1005,8 @@ export interface TrustCommitment {
 
 export const trust = {
   anchor: 'trust',
-  headline: 'Nothing leaves without you.',
-  lede: 'Your prices, costs and margins stay inside your organisation. Charlie works on them there, and anything that would go out stops for a person first.',
+  headline: 'Know how your data is handled.',
+  lede: 'Before sharing a case, we will explain the processing, access and retention arrangements for the evaluation.',
   /**
    * The boundary, drawn: what comes in, what stays inside with Charlie, the
    * path to model training that does not exist, the one way out through a
@@ -1018,10 +1017,10 @@ export const trust = {
    */
   diagram: {
     label:
-      'Customer requests and supplier answers arrive by email. Prices, costs, agreements and quotations stay inside your organisation, where Charlie works on them. None of it is used to train a model. The only way out is a person’s approval, after which the quotation and the supplier request are sent.',
+      'Illustrative workflow. The first evaluation uses a reviewed internal draft. Processing and data access are agreed before any case is shared.',
     comes: 'Comes in',
     inside: 'Your organisation',
-    insideNote: 'Charlie works here, on your figures',
+    insideNote: 'Illustrative workflow',
     data: [
       { kind: 'sheet', label: 'Price lists' },
       { kind: 'sheet', label: 'Costs' },
@@ -1029,49 +1028,49 @@ export const trust = {
       { kind: 'pdf', label: 'Quotations' },
     ] satisfies ReadonlyArray<{ kind: FileKind; label: string }>,
     guards: [
-      { glyph: 'separate', label: 'Isolated by organisation' },
-      { glyph: 'key', label: 'Credentials sealed' },
-      { glyph: 'record', label: 'Every decision recorded' },
+      { glyph: 'separate', label: 'Organisation access' },
+      { glyph: 'key', label: 'Connection permissions' },
+      { glyph: 'record', label: 'Review history' },
     ] satisfies ReadonlyArray<{ glyph: TrustGlyph; label: string }>,
-    training: 'Model training',
-    never: 'Never',
-    gate: 'The only way out',
-    goes: 'Goes out',
+    training: 'Model processing',
+    never: 'Agreed before use',
+    gate: 'Person reviews',
+    goes: 'Illustrated outputs',
     out: [
-      { person: 'buyer', label: 'Quotation', status: 'Sent' },
-      { person: 'supplier', label: 'Supplier request', status: 'Sent' },
+      { person: 'buyer', label: 'Quotation', status: 'Illustrative' },
+      { person: 'supplier', label: 'Supplier request', status: 'Illustrative' },
     ] satisfies ReadonlyArray<{ person: PersonKey; label: string; status: string }>,
   },
   commitments: [
     {
       glyph: 'training',
-      title: 'No model training',
-      body: 'Your requests, costs, prices and correspondence are never used to train or fine-tune a model.',
+      title: 'Model processing',
+      body: 'We will explain the model providers and their data-use terms before any case is shared.',
     },
     {
       glyph: 'sending',
       title: 'Approved before it goes',
-      body: 'No quotation, request or document is sent, and no price committed, until a person approves it.',
+      body: 'The first evaluation prepares an internal draft for a person to review.',
     },
     {
       glyph: 'separate',
-      title: 'Kept to your organisation',
-      body: 'Each organisation’s records are isolated in the database itself, and every request is checked against the organisation it comes from.',
+      title: 'Access and hosting',
+      body: 'We will explain the access controls and hosting used for the agreed evaluation.',
     },
     {
       glyph: 'record',
-      title: 'A record of every decision',
-      body: 'Who approved what, and when, is kept with the work it belongs to and cannot be rewritten.',
+      title: 'Review history',
+      body: 'Review decisions are recorded with the work and its current revision.',
     },
     {
       glyph: 'source',
-      title: 'Every figure cited',
-      body: 'A price is always shown with the document and the place on the page it came from.',
+      title: 'Source evidence',
+      body: 'The review presents supporting sources and flags missing evidence.',
     },
     {
       glyph: 'key',
-      title: 'Credentials sealed',
-      body: 'Connection credentials are encrypted with AES-256-GCM and bound to the organisation they belong to.',
+      title: 'Connections',
+      body: 'Any connection and its permissions will be discussed before it is enabled.',
     },
   ] satisfies ReadonlyArray<TrustCommitment>,
 } as const
@@ -1108,30 +1107,31 @@ export const questions = {
       key: 'sends',
       question: 'Does it send quotations?',
       answer:
-        'Not by itself. It prepares the quotation and all the working behind it, and nothing goes to your customer until a person approves it.',
+        'The first evaluation prepares an internal draft for your team to review. Your team uses its normal process to send a quotation.',
     },
     {
       key: 'suppliers',
       question: 'Does it contact our suppliers?',
       answer:
-        'Only with your approval. Charlie drafts a request for a firm price and lead time to the suppliers you have approved, and files each answer against the line it belongs to. Nothing is sent until a person approves it.',
+        'Supplier coordination is being tested. The initial evaluation does not contact suppliers.',
     },
     {
       key: 'held',
       question: 'What happens to a line it can’t resolve?',
       answer:
-        'It is held, never guessed. The question is narrowed to the one thing it needs from a person, and the rest of the quotation carries on.',
+        'The review is designed to hold unresolved lines and show the issue for a person to investigate.',
     },
     {
       key: 'training',
       question: 'Is our data used to train models?',
-      answer: `No. ${access.decided.body}`,
+      answer:
+        'We will explain the selected model providers and their data-use terms before you decide whether to share a case.',
     },
     {
       key: 'systems',
       question: 'Which systems does it work with?',
       answer:
-        'Tell us which ones you use; the contact form asks. Connections are set up with each team.',
+        'Tell us about your current process in the conversation. The first evaluation uses agreed sources.',
     },
     {
       key: 'access',
@@ -1470,7 +1470,7 @@ const glassThread: ReadonlyArray<GlassThreadRow> = [
 export const glass = {
   title: 'Incillum | One request, one night',
   description:
-    'One request for quotation, carried through one night and handed back to a person by morning: what Incillum does, in one night.',
+    'Explore a founder-assisted evaluation for teams preparing component quotations.',
 
   /**
    * Three short beats: a belief about intelligence, the work it serves, and
@@ -1529,7 +1529,7 @@ export const glass = {
   reel: {
     /** The block's first line: what the film follows, in a sentence. */
     licence:
-      'One request for quotation, from the moment it lands to a quotation ready to send.',
+      'Synthetic product walkthrough. The first evaluation prepares an internal draft and does not contact suppliers.',
     src: '/film/incillum.mp4',
     poster: '/film/incillum.webp',
     label:
@@ -2105,8 +2105,8 @@ export const charlie = {
 
   hero: {
     eyebrow: 'Charlie, in Incillum',
-    headline: 'Every request worked. Every decision yours.',
-    lede: 'Charlie reads what arrives, puts it on one sheet, cites the page each figure came from and costs the supplier quotes. Then it stops, and asks the person who decides.',
+    headline: 'Every decision yours.',
+    lede: 'We are building Charlie to help quotation teams review their sources, costs and unresolved questions.',
     watch: 'Watch Charlie at work',
     contact: 'Tell us about the work',
   },
@@ -2124,7 +2124,7 @@ export const charlie = {
     poster: '/charlie/charlie-at-work.webp',
     duration: 50,
     label:
-      'Charlie at work in Incillum Studio. A request for quotation arrives by email at 23:47. Charlie reads the email and its attachments, puts twenty lines onto one sheet, cites the source of every figure, costs five supplier quotes, stops below the commercial floor to ask a person, and sends the quotation once it is approved.',
+      'Synthetic product walkthrough in Incillum Studio, showing a proposed quotation workflow.',
     controls: {
       play: 'Play the film',
       pause: 'Pause the film',

@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
-import { Field, Honeypot, Input, Select, Textarea } from '#/components/field.tsx'
+import { Field, Honeypot, Input, Textarea } from '#/components/field.tsx'
 import { Button } from '#/components/primitives.tsx'
 import { cn } from '#/lib/cn.ts'
 import { brand, home, launch } from '#/content/site.ts'
 import { trackEvent } from '#/lib/analytics.ts'
 import { captureWaitlistAttribution } from '#/lib/waitlist-attribution.ts'
-import { commercialWork, quoteVolumes, waitlistSchema } from '#/lib/waitlist.ts'
+import { waitlistSchema } from '#/lib/waitlist.ts'
 import { joinWaitlist } from '#/server/waitlist.ts'
 
 import type { WaitlistFormValues } from '#/lib/waitlist.ts'
@@ -312,28 +312,6 @@ export function WaitlistForm({
               It is what tells us whether to start with your team.
             </p>
 
-            <Field
-              label="What kind of commercial work do you handle?"
-              error={errors.commercialWork?.message}
-            >
-              {({ id, describedBy, invalid }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  defaultValue=""
-                  {...register('commercialWork')}
-                >
-                  <option value="">Skip this</option>
-                  {commercialWork.map((kind) => (
-                    <option key={kind} value={kind}>
-                      {kind}
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </Field>
-
             <Field label="Company" error={errors.company?.message}>
               {({ id, describedBy, invalid }) => (
                 <Input
@@ -347,60 +325,9 @@ export function WaitlistForm({
               )}
             </Field>
 
-            <Field label="Your role" error={errors.role?.message}>
-              {({ id, describedBy, invalid }) => (
-                <Input
-                  id={id}
-                  type="text"
-                  autoComplete="organization-title"
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  {...register('role')}
-                />
-              )}
-            </Field>
-
-            <Field
-              label="Roughly how many RFQs or quotes a month?"
-              error={errors.quoteVolume?.message}
-            >
-              {({ id, describedBy, invalid }) => (
-                <Select
-                  id={id}
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  defaultValue=""
-                  {...register('quoteVolume')}
-                >
-                  <option value="">Skip this</option>
-                  {quoteVolumes.map((band) => (
-                    <option key={band} value={band}>
-                      {band}
-                    </option>
-                  ))}
-                </Select>
-              )}
-            </Field>
-
-            <Field
-              label="Current ERP"
-              hint="Or whatever the quotation has to end up in."
-              error={errors.erp?.message}
-            >
-              {({ id, describedBy, invalid }) => (
-                <Input
-                  id={id}
-                  type="text"
-                  autoComplete="off"
-                  aria-describedby={describedBy}
-                  invalid={invalid}
-                  {...register('erp')}
-                />
-              )}
-            </Field>
-
             <Field
               label="What part of quoting costs you the most?"
+              hint="Please do not include confidential RFQs, prices or credentials."
               error={errors.pain?.message}
             >
               {({ id, describedBy, invalid }) => (

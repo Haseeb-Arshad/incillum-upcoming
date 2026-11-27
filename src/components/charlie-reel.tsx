@@ -42,7 +42,8 @@ function seek(video: HTMLVideoElement, at: number) {
   pending.get(video)?.()
   const reachable = () => {
     for (let range = 0; range < video.seekable.length; range += 1) {
-      if (video.seekable.start(range) <= at && at <= video.seekable.end(range)) return true
+      if (video.seekable.start(range) <= at && at <= video.seekable.end(range))
+        return true
     }
     return false
   }
@@ -119,7 +120,9 @@ export function CharlieReel() {
       start(video, (event as CustomEvent<number>).detail)
       frameRef.current?.scrollIntoView({
         block: 'center',
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth',
       })
     }
     window.addEventListener(seekEvent, seek)
@@ -153,6 +156,10 @@ export function CharlieReel() {
   const { controls } = reel
   return (
     <figure className="reel" data-playing={playing ? '' : undefined}>
+      <figcaption className="text-small text-ink-400">
+        Synthetic product walkthrough. The first evaluation prepares an internal draft and
+        does not contact suppliers.
+      </figcaption>
       <div ref={frameRef} className="reel-frame">
         <video
           ref={videoRef}
@@ -167,7 +174,12 @@ export function CharlieReel() {
           aria-label={reel.label}
           onClick={toggle}
         />
-        <button type="button" className="reel-start" onClick={() => play()} tabIndex={playing ? -1 : 0}>
+        <button
+          type="button"
+          className="reel-start"
+          onClick={() => play()}
+          tabIndex={playing ? -1 : 0}
+        >
           <span className="reel-start-pill">
             <Icon icon={reelIcons.play} className="reel-icon" />
             {controls.play}
@@ -180,7 +192,10 @@ export function CharlieReel() {
             onClick={toggle}
             aria-label={playing ? controls.pause : controls.play}
           >
-            <Icon icon={playing ? reelIcons.pause : reelIcons.play} className="reel-icon" />
+            <Icon
+              icon={playing ? reelIcons.pause : reelIcons.play}
+              className="reel-icon"
+            />
           </button>
           <button
             type="button"
@@ -189,7 +204,10 @@ export function CharlieReel() {
             aria-label={muted ? controls.soundOn : controls.soundOff}
             aria-pressed={!muted}
           >
-            <Icon icon={muted ? reelIcons.soundOff : reelIcons.soundOn} className="reel-icon" />
+            <Icon
+              icon={muted ? reelIcons.soundOff : reelIcons.soundOn}
+              className="reel-icon"
+            />
           </button>
         </div>
       </div>

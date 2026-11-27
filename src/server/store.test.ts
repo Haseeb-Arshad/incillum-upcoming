@@ -225,24 +225,18 @@ describe('with the store configured', () => {
 })
 
 describe('with the store unconfigured', () => {
-  /**
-   * Each of these is a half-finished setup. Falling back to logging is right;
-   * throwing on the first signup after a deploy is not.
-   */
+  /** An incomplete setup cannot produce a durable receipt. */
   it.each([
     ['nothing set', {}],
     ['a URL but no key', { SUPABASE_URL: 'https://project.supabase.co' }],
     ['a key but no URL', { SUPABASE_SERVICE_ROLE_KEY: 'service-role-test-key' }],
-  ])('logs rather than writing when there is %s', async (_label, config) => {
+  ])('fails closed when there is %s', async (_label, config) => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
 
     const store = await loadStore(config)
-    await store.save(record)
-
+    await expect(store.save(record)).rejects.toThrow(/not configured/)
     expect(fetchMock).not.toHaveBeenCalled()
-    // The record still has to exist somewhere.
-    expect(console.info).toHaveBeenCalledWith(expect.any(String), record)
   })
 
   it('fails closed in production when Supabase is not configured', async () => {

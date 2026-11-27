@@ -38,10 +38,8 @@ import type { WaitlistNotification } from '#/server/notify.ts'
  *
  * ── Failure policy, which is the important part ────────────────────────────
  *
- * A durable Supabase write is required before the form may show success. In
- * local development and preview, an unconfigured store logs the record so the
- * UI can still be exercised. Production fails closed instead of telling a
- * visitor that a request was saved when it was not.
+ * A durable Supabase write is required before the form may show success.
+ * An unconfigured store rejects submissions in every environment.
  */
 
 export interface WaitlistStore {
@@ -54,22 +52,7 @@ export interface WaitlistStore {
 const REST_PATH = '/rest/v1/waitlist'
 const SUBMISSIONS_PATH = '/rest/v1/waitlist_submissions'
 
-/**
- * The no-op store, used in local development and preview when Supabase is not
- * configured.
- *
- * Logs the same record it would have written, at `info`, so local development,
- * the end-to-end suite and preview deployments can exercise the signup path
- * without a database. Production uses `unconfiguredProductionStore` instead.
- */
-const loggingStore: WaitlistStore = {
-  save: (record) => {
-    console.info('[waitlist] not persisted — store unconfigured', record)
-    return Promise.resolve()
-  },
-}
-
-/** Production must never show a successful receipt without durable storage. */
+/** A receipt requires durable storage. */
 const unconfiguredProductionStore: WaitlistStore = {
   save: () => Promise.reject(new Error('Supabase waitlist storage is not configured')),
 }
@@ -189,9 +172,7 @@ function httpStore(url: string, key: string): WaitlistStore {
  * The store for the current configuration.
  *
  * Both values are required together. A URL with no key, or a key with no URL,
- * is a half-finished setup. Local and preview environments log the signup so
- * the UI remains testable; production rejects it rather than claiming it was
- * saved.
+ * is a half-finished setup. An incomplete configuration rejects the signup.
  */
 export function waitlistStore(): WaitlistStore {
   const {
@@ -204,9 +185,7 @@ export function waitlistStore(): WaitlistStore {
   const key = SUPABASE_SECRET_KEY ?? SUPABASE_SERVICE_ROLE_KEY
 
   if (!url || !key) {
-    return process.env.VERCEL_ENV === 'production'
-      ? unconfiguredProductionStore
-      : loggingStore
+    return unconfiguredProductionStore
   }
 
   return httpStore(url.replace(/\/$/, ''), key)

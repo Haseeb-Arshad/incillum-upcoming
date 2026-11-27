@@ -1,5 +1,16 @@
 # AGENTS.md — Incillum pre-launch site
 
+## Stage 01 update — 27 November 2026
+
+The design-partner offer and its evidence bounds supersede older copy
+instructions below where they conflict. The site describes Charlie as being
+built, labels synthetic walkthroughs beside the films, and says the initial
+founder-assisted evaluation prepares an internal draft without contacting
+suppliers. Explain the selected processing and data-use terms before a case is
+shared. The first contact asks for work email, company and optional quoting
+context. An unconfigured waitlist store rejects submissions in every
+environment so the receipt represents a durable save.
+
 The operating contract for this repository. Read it before changing code.
 
 ---

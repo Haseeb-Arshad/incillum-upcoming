@@ -198,6 +198,9 @@ export function Trust() {
           <p className="trust-lede">{trust.lede}</p>
         </Reveal>
 
+        <p className="trust-lede">
+          Illustrative workflow. The evaluation scope is agreed before use.
+        </p>
         <TrustBoard {...trustChoice} />
 
         <ul className="trust-commitments">

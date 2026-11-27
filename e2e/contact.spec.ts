@@ -106,15 +106,10 @@ test('only the address is required, and the error says why', async ({ page }) =>
     'aria-invalid',
     'true',
   )
-  for (const name of ['Company', 'Your role', 'Current ERP', /What costs you most/]) {
-    await expect(page.getByRole('textbox', { name })).not.toHaveAttribute(
-      'aria-invalid',
-      'true',
-    )
-  }
-  await expect(
-    page.getByRole('combobox', { name: 'Kind of commercial work' }),
-  ).not.toHaveAttribute('aria-invalid', 'true')
+  await expect(page.getByRole('textbox', { name: 'Company' })).not.toHaveAttribute(
+    'aria-invalid',
+    'true',
+  )
 
   const email = page.getByRole('textbox', { name: 'Work email' })
   await email.fill('person@gmail.com')
@@ -124,39 +119,15 @@ test('only the address is required, and the error says why', async ({ page }) =>
   await expect(email).not.toHaveAttribute('aria-invalid', 'true')
 })
 
-test('the select works from the keyboard and the pointer, and can be cleared', async ({
+test('the optional company and quoting question are available by keyboard', async ({
   page,
 }) => {
-  const kind = page.getByRole('combobox', { name: 'Kind of commercial work' })
-  await expect(kind).toHaveAttribute('aria-expanded', 'false')
-
-  await kind.focus()
-  await kind.press('ArrowDown')
-  await expect(kind).toHaveAttribute('aria-expanded', 'true')
-  await expect(
-    page.getByRole('listbox', { name: 'Kind of commercial work' }),
-  ).toBeVisible()
-  await kind.press('ArrowDown')
-  await kind.press('Enter')
-  await expect(kind).toHaveAttribute('aria-expanded', 'false')
-  await expect(kind).toContainText('Industrial distribution')
-
-  // Escape closes without choosing.
-  await kind.press('ArrowDown')
-  await kind.press('ArrowDown')
-  await kind.press('Escape')
-  await expect(kind).toContainText('Industrial distribution')
-
-  // Pointer, on the other select.
-  const volume = page.getByRole('combobox', { name: 'RFQs a month' })
-  await volume.click()
-  await page.getByRole('option', { name: '50 to 200 a month' }).click()
-  await expect(volume).toContainText('50 to 200 a month')
-
-  // The first option puts it back to nothing.
-  await volume.click()
-  await page.getByRole('option', { name: 'Skip this' }).click()
-  await expect(volume).not.toContainText('50 to 200')
+  const company = page.getByRole('textbox', { name: 'Company' })
+  await company.focus()
+  await company.fill('Example company')
+  await company.press('Tab')
+  await expect(page.getByRole('textbox', { name: /What costs you most/ })).toBeFocused()
+  await expect(page.getByText(/do not include confidential RFQs/)).toBeVisible()
 })
 
 test('a network failure keeps what was typed and offers the email', async ({ page }) => {
@@ -192,8 +163,7 @@ test('success stamps the copy, repeats the record and spends the motto once', as
     .getByRole('textbox', { name: 'Work email' })
     .fill('director@northwind-trading.example')
   await page.getByRole('textbox', { name: 'Company' }).fill('Northwind Trading')
-  await page.getByRole('combobox', { name: 'RFQs a month' }).click()
-  await page.getByRole('option', { name: '200 to 1,000 a month' }).click()
+  await page.getByRole('textbox', { name: /What costs you most/ }).fill('Checking prices')
   await page.getByRole('button', { name: 'Send to Incillum' }).click()
 
   const heading = page.getByRole('heading', { name: 'Received.' })
@@ -203,7 +173,7 @@ test('success stamps the copy, repeats the record and spends the motto once', as
   const receipt = page.getByRole('region', { name: 'Received.' })
   await expect(receipt).toContainText('IC-TEST0001-ABC')
   await expect(receipt).toContainText('Northwind Trading')
-  await expect(receipt).toContainText('200 to 1,000 a month')
+  await expect(receipt).toContainText('Checking prices')
   // Only what was answered is repeated.
   await expect(receipt).not.toContainText('Current ERP')
 

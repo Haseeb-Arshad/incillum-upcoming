@@ -72,7 +72,7 @@ test('first screen: the headline, one form, the night and one dark panel, and no
   page,
 }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Intelligence for commercial work.',
+    'Prepare component quotes with evidence alongside.',
   )
   await expect(page.getByRole('banner')).toBeVisible()
   await expect(page.getByRole('contentinfo')).toBeAttached()
@@ -93,9 +93,9 @@ test('the film opens on one sentence, and says in text everything it shows', asy
   const film = page.locator('#film')
   // What it follows is the block's first line and its name: a sentence, not a label.
   await expect(film.getByRole('heading', { level: 2 })).toHaveText(
-    /^One request for quotation/,
+    /^Synthetic product walkthrough/,
   )
-  await expect(film).toHaveAccessibleName(/^One request for quotation/)
+  await expect(film).toHaveAccessibleName(/^Synthetic product walkthrough/)
   const video = film.locator('video.reel-video')
   await expect(video).toHaveAttribute('src', '/film/incillum.mp4')
   await expect(video).toHaveAttribute('poster', '/film/incillum.webp')
@@ -364,9 +364,9 @@ test('reduced motion renders the final frame', async ({ page }) => {
   }
   const waiting = await page.evaluate(
     () =>
-      [...document.querySelectorAll('[data-scene] [data-step], [data-scene] [data-pop]')].filter(
-        (element) => getComputedStyle(element).opacity !== '1',
-      ).length,
+      [
+        ...document.querySelectorAll('[data-scene] [data-step], [data-scene] [data-pop]'),
+      ].filter((element) => getComputedStyle(element).opacity !== '1').length,
   )
   expect(waiting).toBe(0)
   for (const before of await page.locator('[data-swap="before"]').all()) {
@@ -528,7 +528,8 @@ test('the morning is a deck: two sheets step out behind the photograph, and the 
   const morning = page.locator('.glass-morning')
   const stairs = morning.locator('.glass-stair')
   await expect(stairs).toHaveCount(2)
-  for (const stair of await stairs.all()) await expect(stair).toHaveAttribute('aria-hidden', 'true')
+  for (const stair of await stairs.all())
+    await expect(stair).toHaveAttribute('aria-hidden', 'true')
   const [frame, near, far] = await Promise.all([
     morning.locator('.glass-morning-frame').boundingBox(),
     stairs.nth(0).boundingBox(),
@@ -553,7 +554,11 @@ test('the morning is a deck: two sheets step out behind the photograph, and the 
     transform === 'none' || transform === 'matrix(1, 0, 0, 1, 0, 0)'
   for (const card of ['.handover-message', '.handover-decision', '.glass-deck']) {
     expect(
-      still(await page.locator(card).evaluate((element) => getComputedStyle(element).transform)),
+      still(
+        await page
+          .locator(card)
+          .evaluate((element) => getComputedStyle(element).transform),
+      ),
       card,
     ).toBe(true)
   }
@@ -593,9 +598,11 @@ test('the deck is dealt as the reader comes to it, and is whole once they have',
   await placeAt(0.3)
   await expect.poll(async () => (await read()).rise).toBe(1)
   // And the cards are dealt by the time they are what the reader is looking at.
-  await stack.locator('.glass-handover').evaluate((element) =>
-    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
-  )
+  await stack
+    .locator('.glass-handover')
+    .evaluate((element) =>
+      element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+    )
   await expect.poll(async () => (await read()).deal).toBe(1)
 })
 
@@ -611,7 +618,8 @@ test('the page ends on its name, set large and half in the light, with a way bac
   // Ink and paper only, and one gradient each: a wash behind the footer and the fade on the word.
   const grounds = await footer.evaluate((element) => ({
     wash: getComputedStyle(element).backgroundImage,
-    word: getComputedStyle(element.querySelector('.glass-wordmark span')!).backgroundImage,
+    word: getComputedStyle(element.querySelector('.glass-wordmark span')!)
+      .backgroundImage,
   }))
   expect(grounds.wash).toContain('linear-gradient')
   expect(grounds.word).toContain('linear-gradient')
@@ -644,7 +652,7 @@ test('the inline field keeps its name and validates, and nothing is sent', async
     return route.abort()
   })
   const email = page.getByRole('textbox', { name: /^Work email/ })
-  await page.getByRole('button', { name: 'Request early access' }).click()
+  await page.getByRole('button', { name: 'Review one past RFQ' }).click()
   await expect(email).toHaveAttribute('aria-invalid', 'true')
   await email.fill('person@gmail.com')
   await email.press('Tab')
@@ -661,7 +669,9 @@ test('server HTML carries the headline, the form, the film’s statements and it
   await staticPage.goto(`${base}${GLASS}`, { waitUntil: 'domcontentloaded' })
   await expect(staticPage.getByRole('heading', { level: 1 })).toBeVisible()
   await expect(staticPage.getByRole('textbox', { name: /^Work email/ })).toBeAttached()
-  await expect(staticPage.locator('#film h2')).toHaveText(/^One request for quotation/)
+  await expect(staticPage.locator('#film h2')).toHaveText(
+    /^Synthetic product walkthrough/,
+  )
   await expect(staticPage.locator('#film-statements li')).toHaveCount(10)
   await expect(staticPage.locator('#film video')).toHaveAttribute(
     'poster',
@@ -691,12 +701,12 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
 }) => {
   const section = page.locator('#trust')
   await expect(section.getByRole('heading', { level: 2 })).toHaveText(
-    'Nothing leaves without you.',
+    'Know how your data is handled.',
   )
   // One picture to a screen reader, described in full; the parts inside it are its drawing.
   const map = section.locator('.trust-map')
   await expect(map).toHaveAttribute('role', 'img')
-  await expect(map).toHaveAttribute('aria-label', /only way out is a person’s approval/)
+  await expect(map).toHaveAttribute('aria-label', /Illustrative workflow/)
 
   // What comes in: a real email from a person, with its attachments, and a supplier's answer.
   const emails = map.locator('.trust-email')
@@ -720,8 +730,8 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
   await expect(boundary.locator('.trust-guards li')).toHaveCount(3)
 
   // The path that does not exist, drawn and refused.
-  await expect(map.locator('.trust-never')).toHaveText('Never')
-  await expect(map.locator('.trust-training')).toHaveText('Model training')
+  await expect(map.locator('.trust-never')).toHaveText('Agreed before use')
+  await expect(map.locator('.trust-training')).toHaveText('Model processing')
 
   // The gate: a named person, no portrait (the owner's call), and the approval, small and one thing; then what goes out.
   const gate = map.locator('.trust-gate')
@@ -733,7 +743,10 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
   expect(button!.height).toBeLessThan(40)
   expect(button!.height).toBeGreaterThan(24)
   await expect(map.locator('.trust-out')).toHaveCount(2)
-  await expect(map.locator('.trust-chip[data-done]')).toHaveText(['Sent', 'Sent'])
+  await expect(map.locator('.trust-chip[data-done]')).toHaveText([
+    'Illustrative',
+    'Illustrative',
+  ])
 
   const commitments = section.locator('.trust-commitment')
   await expect(commitments).toHaveCount(6)
@@ -742,7 +755,7 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
   }
   // The approval boundary keeps its words, wherever it is set.
   await expect(section).toContainText(
-    'No quotation, request or document is sent, and no price committed, until a person approves it.',
+    'The first evaluation prepares an internal draft for a person to review.',
   )
   await expect(section).not.toContainText(/Decided|In build|Planned|Not held/)
   // The build's own progress is kept for the owner, off the page.
@@ -753,7 +766,9 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
   const outside = await map.evaluate((drawing) => {
     const box = drawing.getBoundingClientRect()
     return [
-      ...drawing.querySelectorAll('.trust-email, .trust-boundary, .trust-gate, .trust-out'),
+      ...drawing.querySelectorAll(
+        '.trust-email, .trust-boundary, .trust-gate, .trust-out',
+      ),
     ].filter((element) => {
       const rect = element.getBoundingClientRect()
       return rect.left < box.left - 1 || rect.right > box.right + 1
@@ -767,13 +782,21 @@ test('trust: the boundary drawn as a system, the one way out a named person, and
   if (wide) {
     const overlaps = await map.evaluate((drawing) => {
       const cards = [
-        ...drawing.querySelectorAll('.trust-email, .trust-gate, .trust-out, .trust-boundary, .trust-training'),
+        ...drawing.querySelectorAll(
+          '.trust-email, .trust-gate, .trust-out, .trust-boundary, .trust-training',
+        ),
       ].map((element) => element.getBoundingClientRect())
       let found = 0
       for (let a = 0; a < cards.length; a += 1) {
         for (let b = a + 1; b < cards.length; b += 1) {
           const [one, two] = [cards[a]!, cards[b]!]
-          if (one.left < two.right - 1 && two.left < one.right - 1 && one.top < two.bottom - 1 && two.top < one.bottom - 1) found += 1
+          if (
+            one.left < two.right - 1 &&
+            two.left < one.right - 1 &&
+            one.top < two.bottom - 1 &&
+            two.top < one.bottom - 1
+          )
+            found += 1
         }
       }
       return found
@@ -836,9 +859,13 @@ test('after the night the page lies on white paper, with nothing grained into it
   expect(oddsGround).toEqual({ colour: 'rgb(242, 242, 240)', image: 'none' })
 })
 
-test('questions are cards, each answered in full, with nothing folded away', async ({ page }) => {
+test('questions are cards, each answered in full, with nothing folded away', async ({
+  page,
+}) => {
   const section = page.locator('#questions')
-  await expect(section.getByRole('heading', { level: 2 })).toHaveText('What you’ll want to know.')
+  await expect(section.getByRole('heading', { level: 2 })).toHaveText(
+    'What you’ll want to know.',
+  )
   const cards = section.locator('.question-card')
   await expect(cards).toHaveCount(7)
   for (const card of await cards.all()) {
@@ -873,12 +900,12 @@ test('the masthead stays with the reader, and its links land somewhere real', as
   ).toBeInViewport()
 
   // Every link to a section of this page, written `#id` or `/#id`, names one that exists, once.
-  const anchors = await page
-    .locator('a[href^="#"], a[href^="/#"]')
-    .evaluateAll((links) =>
-      // A bare `#` is the way back to the top, not a section.
-      links.map((link) => link.getAttribute('href')!.split('#')[1]!).filter((id) => id !== ''),
-    )
+  const anchors = await page.locator('a[href^="#"], a[href^="/#"]').evaluateAll((links) =>
+    // A bare `#` is the way back to the top, not a section.
+    links
+      .map((link) => link.getAttribute('href')!.split('#')[1]!)
+      .filter((id) => id !== ''),
+  )
   for (const id of new Set(anchors)) {
     await expect(page.locator(`[id="${id}"]`), `#${id}`).toHaveCount(1)
   }
@@ -965,7 +992,9 @@ test('the showcase: four scenes from one request, drawn from the example and cle
     'Checked every price against its source',
     'Held 2 lines for a person',
   ])
-  await expect(pickup.locator('.scene-result')).toHaveText('18 lines priced. 2 need your input.')
+  await expect(pickup.locator('.scene-result')).toHaveText(
+    '18 lines priced. 2 need your input.',
+  )
   await expect(pickup.locator('.scene-held li')).toHaveCount(2)
   // It is the one card that leads somewhere: a button that says so, stretched over the whole card.
   const meet = pickup.getByRole('link', { name: 'Meet Charlie' })
@@ -977,7 +1006,10 @@ test('the showcase: four scenes from one request, drawn from the example and cle
   const stretched = await pickup.evaluate((panel) => {
     const rect = panel.getBoundingClientRect()
     // A point in the picture, away from the button, is the link's.
-    const hit = document.elementFromPoint(rect.left + rect.width * 0.7, rect.top + rect.height * 0.75)
+    const hit = document.elementFromPoint(
+      rect.left + rect.width * 0.7,
+      rect.top + rect.height * 0.75,
+    )
     return hit?.closest('a')?.getAttribute('href') ?? null
   })
   expect(card.height).toBeGreaterThan(200)
@@ -988,7 +1020,9 @@ test('the showcase: four scenes from one request, drawn from the example and cle
   await expect(sources.locator('.scene-tiles li')).toHaveCount(6)
   await expect(sources.locator('.scene-tiles .file-icon')).toHaveCount(6)
   await expect(sources.locator('.scene-cited-row strong')).toHaveText('21.60')
-  await expect(sources.locator('.scene-cited-source')).toContainText('Framework agreement, B.6')
+  await expect(sources.locator('.scene-cited-source')).toContainText(
+    'Framework agreement, B.6',
+  )
 
   // Floor: line 14's margin, from the evidence document, under the floor, and the shortfall it names.
   const floor = section.locator('[data-panel="floor"]')
@@ -1034,7 +1068,11 @@ test('the showcase: four scenes from one request, drawn from the example and cle
       ]
         .filter((element) => {
           const rect = element.getBoundingClientRect()
-          return rect.left < box.left - 1 || rect.right > box.right + 1 || rect.bottom > box.bottom + 1
+          return (
+            rect.left < box.left - 1 ||
+            rect.right > box.right + 1 ||
+            rect.bottom > box.bottom + 1
+          )
         })
         .map((element) => element.className)
     }),
@@ -1056,23 +1094,37 @@ test('with motion, each scene waits at its first frame and plays once to its las
   const panel = page.locator('.showcase-panel[data-panel="approval"]')
   // Below the fold it is held at its first frame: the request still waiting for a yes.
   await expect(panel).toHaveAttribute('data-scene', 'armed')
-  await expect(panel.locator('[data-swap="after"]').first()).toHaveCSS('visibility', 'hidden')
+  await expect(panel.locator('[data-swap="after"]').first()).toHaveCSS(
+    'visibility',
+    'hidden',
+  )
 
-  await panel.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await panel.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  )
   await expect(panel).toHaveAttribute('data-scene', 'playing')
   // It ends where the still frame is: approved, and everything that waited on it sent.
   await expect(panel.locator('.scene-stamp')).toBeVisible({ timeout: 6000 })
-  await expect(panel.locator('[data-swap="before"]').first()).toHaveCSS('visibility', 'hidden', {
-    timeout: 6000,
-  })
+  await expect(panel.locator('[data-swap="before"]').first()).toHaveCSS(
+    'visibility',
+    'hidden',
+    {
+      timeout: 6000,
+    },
+  )
 
   // A figure counts to itself, and lands on exactly what is printed.
   const odds = page.locator('#odds')
-  await odds.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }))
+  await odds.evaluate((element) =>
+    element.scrollIntoView({ block: 'center', behavior: 'instant' }),
+  )
   await expect(odds).toHaveAttribute('data-scene', 'playing')
-  await expect(odds.locator('.case-stat-value [aria-hidden="true"]').first()).toHaveText('42h', {
-    timeout: 6000,
-  })
+  await expect(odds.locator('.case-stat-value [aria-hidden="true"]').first()).toHaveText(
+    '42h',
+    {
+      timeout: 6000,
+    },
+  )
 
   // Once played it stays played: nothing replays on the way back.
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
@@ -1082,9 +1134,11 @@ test('with motion, each scene waits at its first frame and plays once to its las
 test('the people are portraits, not initials, and an email carries the Gmail mark', async ({
   page,
 }) => {
-  const portraits = await page.locator('img.avatar').evaluateAll((images) =>
-    images.map((image) => (image as HTMLImageElement).getAttribute('src')),
-  )
+  const portraits = await page
+    .locator('img.avatar')
+    .evaluateAll((images) =>
+      images.map((image) => (image as HTMLImageElement).getAttribute('src')),
+    )
   // Every person has a face somewhere: James, Marta and Tomas in the showcase and the board, Sara in the morning.
   for (const person of ['james', 'sara', 'marta', 'tomas']) {
     expect(portraits, person).toContain(`/people/${person}.svg`)
@@ -1107,10 +1161,12 @@ test('the people are portraits, not initials, and an email carries the Gmail mar
 
 /** Relative luminance of an `rgb()` or `rgba()` colour: 0 is black, 1 is white. */
 function luminance(color: string): number {
-  const [red = 0, green = 0, blue = 0] = (color.match(/[\d.]+/g) ?? []).slice(0, 3).map((part) => {
-    const channel = Number(part) / 255
-    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
-  })
+  const [red = 0, green = 0, blue = 0] = (color.match(/[\d.]+/g) ?? [])
+    .slice(0, 3)
+    .map((part) => {
+      const channel = Number(part) / 255
+      return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
+    })
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue
 }
 
@@ -1232,7 +1288,9 @@ test('the navbar keeps those colours when the page takes over, and on a reload p
   // And back at the top it is clear, in the night's tokens.
   await page.evaluate(() => window.scrollTo(0, 0))
   await expect(banner).toHaveAttribute('data-tone', 'night')
-  await expect.poll(async () => luminance((await readBar(page)).brand)).toBeGreaterThan(0.8)
+  await expect
+    .poll(async () => luminance((await readBar(page)).brand))
+    .toBeGreaterThan(0.8)
 })
 
 test('without a script the navbar is a plain white pane, never a pale bar over white', async ({
@@ -1332,7 +1390,8 @@ test('the masthead fits at every phone width: nothing in it runs past the gutter
           reach: window.innerWidth,
           // Whichever way into the menus there is, there is one.
           way:
-            (bar.querySelector('.phone-menu-button')?.getBoundingClientRect().width ?? 0) +
+            (bar.querySelector('.phone-menu-button')?.getBoundingClientRect().width ??
+              0) +
             (bar.querySelector('.site-menu-button')?.getBoundingClientRect().width ?? 0),
         }
       })

@@ -100,23 +100,9 @@ test('Charlie: one page, its own chrome, the film of Charlie at work, every outw
   await expect(channel.locator('.agent-draft')).toContainText('Approved by James · 08:14')
   await expect(channel.locator('.agent-message').last()).toContainText('Sent.')
 
-  // Who it talks to: each card says what has to happen first, and none is a state label.
-  const reach = page.locator('.agent-reach')
-  await expect(reach.locator('.agent-reach-card')).toHaveCount(3)
-  await expect(reach.locator('.agent-reach-card').nth(1)).toContainText(
-    'Sent once a person approves',
-  )
-  await expect(reach.locator('.agent-reach-card').nth(2)).toContainText(
-    'Called once a person approves',
-  )
-
-  // Where it stops: what it does alone, what waits for a person, what it never does.
-  const limits = page.locator('.agent-limits')
-  await expect(limits.locator('.agent-limit')).toHaveCount(3)
-  await expect(limits.locator('.agent-limit').nth(1)).toContainText('Sends the quotation')
-  await expect(limits.locator('.agent-limit').nth(2)).toContainText(
-    'Sends or commits without an approval',
-  )
+  await expect(page.getByText(/following scenes illustrate the workflow/)).toBeVisible()
+  await expect(page.locator('.agent-reach')).toHaveCount(0)
+  await expect(page.locator('.agent-limits')).toHaveCount(0)
   await expect(page.locator('body')).not.toContainText(
     /Decided|In build|Planned|Not held/,
   )

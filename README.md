@@ -69,10 +69,9 @@ importer and must never be reached from a component.
 
 The three Brevo values are needed together. Supabase needs `SUPABASE_API_URL`
 (or the legacy `SUPABASE_URL`) and either `SUPABASE_SECRET_KEY` or the legacy
-`SUPABASE_SERVICE_ROLE_KEY`. Local and preview builds log signups when storage
-is unconfigured; production reports an error instead of showing a success
-receipt without a durable write. Email remains independent: a mail failure does
-not undo a saved signup.
+`SUPABASE_SERVICE_ROLE_KEY`. An unconfigured store reports an error in every
+environment. Email remains independent: a mail failure does not undo a saved
+signup.
 
 The `waitlist` table keeps one contact row per email. `waitlist_submissions`
 keeps each accepted form submission, including repeats, with the server receipt

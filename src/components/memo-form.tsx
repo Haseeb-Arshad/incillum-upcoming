@@ -1,15 +1,14 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { Controller, useForm, useWatch } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { Honeypot } from '#/components/field.tsx'
-import { MemoSelect } from '#/components/memo-select.tsx'
 import { OrbitMark } from '#/components/orbit-mark.tsx'
 import { brand, contact } from '#/content/site.ts'
 import { contactEmail } from '#/env.ts'
 import { trackEvent } from '#/lib/analytics.ts'
 import { captureWaitlistAttribution } from '#/lib/waitlist-attribution.ts'
-import { commercialWork, quoteVolumes, waitlistSchema } from '#/lib/waitlist.ts'
+import { waitlistSchema } from '#/lib/waitlist.ts'
 import { joinWaitlist } from '#/server/waitlist.ts'
 
 import type { ReactNode } from 'react'
@@ -202,58 +201,12 @@ export function MemoForm() {
                 required
               />
 
-              <div className="memo-pair">
-                <TextField
-                  label={memo.fields.company}
-                  error={errors.company?.message}
-                  registration={register('company')}
-                  autoComplete="organization"
-                />
-                <TextField
-                  label={memo.fields.role}
-                  error={errors.role?.message}
-                  registration={register('role')}
-                  autoComplete="organization-title"
-                />
-              </div>
-
-              <Controller
-                control={control}
-                name="commercialWork"
-                render={({ field, fieldState }) => (
-                  <SelectField
-                    label={memo.fields.commercialWork}
-                    options={commercialWork}
-                    value={field.value ?? ''}
-                    onChange={field.onChange}
-                    onBlur={field.onBlur}
-                    error={fieldState.error?.message}
-                  />
-                )}
+              <TextField
+                label={memo.fields.company}
+                error={errors.company?.message}
+                registration={register('company')}
+                autoComplete="organization"
               />
-
-              <div className="memo-pair">
-                <Controller
-                  control={control}
-                  name="quoteVolume"
-                  render={({ field, fieldState }) => (
-                    <SelectField
-                      label={memo.fields.quoteVolume}
-                      options={quoteVolumes}
-                      value={field.value ?? ''}
-                      onChange={field.onChange}
-                      onBlur={field.onBlur}
-                      error={fieldState.error?.message}
-                    />
-                  )}
-                />
-                <TextField
-                  label={memo.fields.erp}
-                  error={errors.erp?.message}
-                  registration={register('erp')}
-                  autoComplete="off"
-                />
-              </div>
 
               <TextField
                 label={memo.fields.pain}
@@ -264,7 +217,10 @@ export function MemoForm() {
               />
             </fieldset>
 
-            <p className="memo-note memo-worn">{memo.requiredNote}</p>
+            <p className="memo-note memo-worn">
+              {memo.requiredNote} Please do not include confidential RFQs, prices or
+              credentials.
+            </p>
 
             <Notice open={submission.kind === 'error'}>
               <p className="memo-notice-title">{memo.failure.title}</p>
@@ -369,42 +325,6 @@ function TextField({
           />
         )}
       </div>
-      <FieldError id={errorId} message={error} />
-    </div>
-  )
-}
-
-function SelectField({
-  label,
-  options,
-  value,
-  onChange,
-  onBlur,
-  error,
-}: {
-  label: string
-  options: ReadonlyArray<string>
-  value: string
-  onChange: (value: string) => void
-  onBlur: () => void
-  error: string | undefined
-}) {
-  const id = useId()
-  const errorId = `${id}-error`
-
-  return (
-    <div className="memo-field">
-      <MemoSelect
-        id={id}
-        label={label}
-        options={options}
-        skip={memo.skip}
-        value={value}
-        onChange={onChange}
-        onBlur={onBlur}
-        invalid={Boolean(error)}
-        describedBy={error ? errorId : undefined}
-      />
       <FieldError id={errorId} message={error} />
     </div>
   )

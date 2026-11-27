@@ -37,13 +37,11 @@ export const joinWaitlist = createServerFn({ method: 'POST' })
 
     if (!verdict.allowed) {
       /**
-       * A rejected submission gets the same response shape a real one does, and
-       * sends no mail. Telling a bot which signal caught it is free tuning
-       * information, and a false positive on a real person is better handled by
-       * them emailing us than by an accusatory error on a one-field form.
+       * A rejected submission returns the same neutral failure as unavailable
+       * storage, so a visitor is never told that an unsaved request was recorded.
        */
       console.warn('[waitlist] rejected', { reason: verdict.reason })
-      return { status: 'joined', reference: createReference('IC') }
+      throw new Error('Waitlist submission could not be saved')
     }
 
     const reference = createReference('IC')
