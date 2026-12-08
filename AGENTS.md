@@ -19,11 +19,18 @@ uses third-party research with a source beside every figure. It makes no claim
 about Incillum's own results.
 
 It is deliberately **not** a marketing site with the product pages removed. Its
-navigation is one menu, Product, with Charlie in it (`/charlie`), and a link to
-the contact memo (`components/masthead-bar.tsx`, the reference pages' dropdown
-box). There is no pricing, no blog and no security page — the owner removed the
-last, and the Trust and Company menus, on 22 October 2026. Each page that
-exists explains one thing.
+navigation is three menus and a link to the contact memo
+(`components/masthead-bar.tsx`, the reference pages' dropdown box), all read
+from `menu` in `content/site.ts`: **Product** (Charlie, `/charlie`; How it
+works, `/how-it-works`), **Solutions** (`/for/sales-engineers`,
+`/for/purchasing`, `/for/quoting-desk`) and **Compare**
+(`/compare/spreadsheets`, `/compare/cpq`), added on the owner's call of
+8 December 2026 (see _The pages behind the menus_ in §4). The footer maps the
+same places in four columns (`components/footer-columns.tsx`). There is no
+pricing, no blog, no security page and no integrations page — the owner
+removed the security page, and the Trust and Company menus, on 22 October 2026,
+and on 8 December 2026 chose to keep integrations a question the form asks
+rather than a page. Each page that exists explains one thing.
 
 ### The positioning
 
@@ -432,6 +439,48 @@ the buyer's questions:
   over white from the start, in the paper's tokens — the page has no dark
   region at all — the white paper, and the front page's footer without the
   motto. It is in the sitemap.
+
+### The pages behind the menus
+
+Added on 8 December 2026, when the owner asked for the reference site's
+structure and chose to keep every rule on this page: ink and paper, the two
+typefaces, no shadow, the radii, nothing from §5. Seven routes, two templates
+and one set of pictures:
+
+- **`/how-it-works`** (`components/how-page.tsx`): the film's statements as a
+  stepper, a rule drawn across nine stations once as it comes into view (read
+  from `glass.reel.statements`); then six things Charlie does, reads, matches,
+  cites, costs, asks and sends on a person's yes, each a title, one sentence
+  and a scene. The four tabs (`how-it-works.tsx`) stood here first and are
+  unplaced again: the owner asked for every step shown rather than told.
+- **`/for/...`** (`components/audience-page.tsx`, words in `audiences`): one
+  desk each, the same order on all three: a hero, three scenes with a
+  headline and one sentence, the desk's questions, one invitation.
+- **`/compare/...`** (`components/compare-page.tsx`, words in
+  `comparisons`): the same work done two ways, side by side, one line over each
+  picture; then _Use both_, the questions and one invitation. The tool is
+  named by its kind (spreadsheets and email, CPQ), never by a brand, is
+  described fairly, and no time saved is claimed.
+- **Who it's for** on the front page (`components/audience-cards.tsx`), after
+  the showcase: three cards, each one link to its desk's page and opening on a
+  glimpse of the work that desk sees first.
+- **The scenes** (`components/product-scenes.tsx`, words in
+  `productScenes`). The owner found lists of what Charlie does and does not
+  do dull, and asked for the product shown. Every scene is RFQ 8841: four are
+  the showcase's own, exported rather than drawn twice, and eight are built
+  from the same documents, matrix and confirmation, so no part number, price,
+  supplier or margin is written for these pages and a test holds it. Each is
+  in a frame with a thin title bar, plays once as it comes into view
+  (`useScene`), rests at its last frame, and is its last frame on the server,
+  without a script and under reduced motion. Nothing loops: a small _Play
+  again_ under a scene that has played runs it again from its first frame, so
+  the reader starts a replay and the page never does. Each is one image to a
+  screen reader, described by its `alt`. A held line is a filled ink chip
+  beside a hand: none of the signal's four places is on these pages, and
+  `e2e/pages.spec.ts` fails on any text in it there.
+- **Integrations are asked, not answered.** Where a reference site lists
+  connectors, these pages carry one line, `deskTools`: _Tell us what your
+  desk uses._, and the contact form asks.
 
 ### The contact memo
 
