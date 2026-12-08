@@ -1,9 +1,10 @@
 import { BackToTop, FooterWordmark } from '#/components/footer-wordmark.tsx'
 import { AnalyticsSettingsButton } from '#/components/analytics-consent.tsx'
+import { FooterColumns } from '#/components/footer-columns.tsx'
 import { MastheadBar } from '#/components/masthead-bar.tsx'
 import { Container } from '#/components/primitives.tsx'
 import { SiteBrand } from '#/components/site-brand.tsx'
-import { brand, menu } from '#/content/site.ts'
+import { brand } from '#/content/site.ts'
 
 import type { ReactNode } from 'react'
 
@@ -24,14 +25,8 @@ export function PageFrame({ children }: { children: ReactNode }) {
         {children}
         <footer className="glass-footer" role="contentinfo">
           <Container>
-            <nav aria-label="Sections" className="glass-footer-nav">
-              {[...menu.groups.flatMap((group) => group.items), ...menu.links].map(
-                (item) => (
-                  <a key={item.href} href={item.href}>
-                    {item.title}
-                  </a>
-                ),
-              )}
+            <FooterColumns />
+            <nav aria-label="Settings" className="glass-footer-nav">
               <AnalyticsSettingsButton />
               <BackToTop />
             </nav>

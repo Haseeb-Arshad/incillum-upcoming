@@ -4,11 +4,15 @@ import { describe, expect, it } from 'vitest'
 
 import {
   access,
+  audiences,
+  audienceSection,
   boundary,
   brand,
   briefGate,
   charlie,
+  comparisons,
   contact,
+  deskTools,
   earlyAccess,
   evidence,
   figures,
@@ -17,16 +21,20 @@ import {
   how,
   firstBuild,
   hero,
+  howPage,
   instrument,
   menu,
   nightfall,
+  pageClose,
   people,
+  productScenes,
   questions,
   showcase,
   thread,
   trust,
 } from '#/content/site.ts'
 import { fill } from '#/lib/channel.ts'
+import { sitePages } from '#/lib/seo.ts'
 
 /**
  * The copy, held to the rules it is written under.
@@ -1156,12 +1164,27 @@ describe('the home page’s navigation', () => {
 })
 
 describe('the masthead', () => {
-  it('has one menu, Product, with Charlie in it, and a link to the memo', () => {
-    expect(menu.groups.map((group) => group.label)).toEqual(['Product'])
-    expect(menu.groups[0]!.items.map((item) => item.href)).toEqual([charlie.path])
+  it('has three menus, Product, Solutions and Compare, and a link to the memo', () => {
+    expect(menu.groups.map((group) => group.label)).toEqual(['Product', 'Solutions', 'Compare'])
+    expect(menu.groups[0]!.items.map((item) => item.href)).toEqual([charlie.path, howPage.path])
+    expect(menu.groups[1]!.items.map((item) => item.href)).toEqual(
+      audiences.map((audience) => audience.path),
+    )
+    expect(menu.groups[2]!.items.map((item) => item.href)).toEqual(
+      comparisons.map((comparison) => comparison.path),
+    )
     expect(menu.links.map((link) => link.href)).toEqual(['/contact'])
-    for (const item of menu.groups[0]!.items) {
+    for (const item of menu.groups.flatMap((group) => group.items)) {
       expect(words(item.line), item.line).toBeLessThanOrEqual(12)
+    }
+  })
+
+  it('lists no integrations page and no security page, and every place it lists is in the sitemap', () => {
+    const hrefs = menu.groups.flatMap((group) => group.items.map((item) => item.href))
+    expect(hrefs.join(' ')).not.toMatch(/integration|security/i)
+    const listed = sitePages.map((page) => page.path as string)
+    for (const href of [...hrefs, ...menu.links.map((link) => link.href)]) {
+      expect(listed, href).toContain(href)
     }
   })
 
@@ -1584,6 +1607,13 @@ describe('no em dash in anything a reader sees', () => {
       menu,
       charlie,
       evidence,
+      howPage,
+      audiences,
+      audienceSection,
+      comparisons,
+      deskTools,
+      pageClose,
+      productScenes,
     }
     const dashed = [...JSON.stringify(rendered).matchAll(/"([^"]*—[^"]*)"/g)]
       .map((match) => match[1])
@@ -1671,5 +1701,97 @@ describe('the film under the hero', () => {
       expect(JSON.stringify(glass.reel), name).not.toContain(name)
       expect(composition, name).not.toMatch(new RegExp(`\\b${name}\\b`, 'i'))
     }
+  })
+})
+
+/**
+ * The pages behind the menus (8 December 2026): how it works, the three desks
+ * and the two comparisons. They keep every rule the front page keeps: no claim
+ * from AGENTS.md §5, no system or brand named, no figure of their own, every
+ * scene a line of RFQ 8841, and every outward step behind an approval.
+ */
+describe('the pages behind the menus', () => {
+  const pages = {
+    howPage,
+    audiences,
+    audienceSection,
+    comparisons,
+    deskTools,
+    pageClose,
+    productScenes,
+  }
+
+  it('claims nothing, names no certification and spends no motto', () => {
+    claimsNothing(pages)
+  })
+
+  it('names no ERP, CRM, mail client or vendor', () => {
+    const everything = JSON.stringify(pages)
+    for (const system of [
+      'NetSuite', 'Sage', 'Intacct', 'Xero', 'SAP', 'Salesforce', 'Dynamics', 'Outlook',
+      'Gmail', 'HubSpot', 'Excel', 'Slack', 'Teams', 'integrat',
+    ]) {
+      expect(everything).not.toContain(system)
+    }
+  })
+
+  it('carries no figure of its own: every scene is a drawn scene of RFQ 8841', () => {
+    expect(JSON.stringify(pages)).not.toMatch(/EUR|\d+(\.\d+)?\s?%|\d,\d{3}|\d+\.\d{2}/)
+    const drawn = Object.keys(productScenes)
+    for (const audience of audiences) {
+      expect(audience.scenes).toHaveLength(3)
+      for (const { scene } of audience.scenes) expect(drawn).toContain(scene)
+    }
+    for (const stage of howPage.stages) expect(drawn).toContain(stage.scene)
+    for (const comparison of comparisons) {
+      expect(drawn).toContain(comparison.split.tool.scene)
+      expect(drawn).toContain(comparison.split.charlie.scene)
+    }
+  })
+
+  it('shows rather than lists: a comparison is two pictures with one line under each', () => {
+    for (const comparison of comparisons) {
+      for (const side of [comparison.split.tool, comparison.split.charlie]) {
+        expect(words(side.line), side.line).toBeLessThanOrEqual(16)
+      }
+    }
+    for (const audience of audiences) {
+      for (const scene of audience.scenes) {
+        expect(scene.body.split(/(?<=[.?!])\s+/).length, scene.body).toBeLessThanOrEqual(2)
+      }
+    }
+  })
+
+  it('describes every outward step with the approval it waits for', () => {
+    const strings = (value: unknown): Array<string> =>
+      typeof value === 'string'
+        ? [value]
+        : value && typeof value === 'object'
+          ? Object.values(value).flatMap(strings)
+          : []
+    // A sentence about sending is read with the one after it, where the approval is often named.
+    for (const text of strings(pages).filter((entry) => entry.includes(' ') && !entry.endsWith('?') && /drafts a request|write to|is sent|\bsends\b|goes out|going out|leaves/i.test(entry))) {
+      const sentence = text
+      if (/arrive|Sends or commits/.test(sentence)) continue
+      expect(sentence, sentence).toMatch(/approv|yes|Nothing|Not by itself|waits for a person/i)
+    }
+  })
+
+  it('writes in the present tense, and never says what is not built', () => {
+    expect(JSON.stringify(pages)).not.toMatch(/being built|in build|planned|not yet|coming soon/i)
+  })
+
+  it('titles each page with a straight line, and keeps each description short', () => {
+    for (const page of [howPage, ...audiences, ...comparisons]) {
+      expect(page.title).toMatch(/ \| Incillum$/)
+      expect(page.description.length, page.path).toBeLessThanOrEqual(200)
+      expect(sitePages.map((entry) => entry.path as string)).toContain(page.path)
+    }
+  })
+
+  it('gives the front page a description that keeps the decision with a person', () => {
+    expect(home.description).toBe(
+      'Charlie turns every request for quotation into a priced, sourced quote, and nothing leaves without your yes.',
+    )
   })
 })

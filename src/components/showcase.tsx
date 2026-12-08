@@ -151,7 +151,7 @@ function Panel({
   )
 }
 
-function PickupScene() {
+export function PickupScene() {
   const { pickup } = showcase
   return (
     <div className="scene-pickup">
@@ -231,7 +231,7 @@ function PickupScene() {
   )
 }
 
-function SourcesScene() {
+export function SourcesScene() {
   const { sources } = showcase
   return (
     <div className="scene-sources">
@@ -272,7 +272,7 @@ function SourcesScene() {
   )
 }
 
-function FloorScene({ scene }: { scene: Scene }) {
+export function FloorScene({ scene }: { scene: Scene }) {
   return (
     <div
       className="scene-floor"
@@ -321,7 +321,7 @@ function FloorScene({ scene }: { scene: Scene }) {
   )
 }
 
-function ApprovalScene() {
+export function ApprovalScene() {
   const { approval } = showcase
   return (
     <div className="scene-approval">

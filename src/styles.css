@@ -10478,3 +10478,859 @@
     flex: 1 1 0;
   }
 }
+
+/*
+ * ── The pages behind the menus (`site-pages.tsx`, `audience-page.tsx`,
+ * `compare-page.tsx`, `how-page.tsx`, `audience-cards.tsx`,
+ * `footer-columns.tsx`) ──────────────────────────────────────────────────
+ *
+ * Added 8 December 2026. The same system as everything above: white paper,
+ * hairlines for depth and never a shadow, 6px on controls and 12px on panels,
+ * the serif for headings and the grotesk for the rest, and ink only — none of
+ * the signal's four places is on these pages. A product scene is a sunken
+ * panel with a white card in it, as the showcase's are, under a thin title bar.
+ * They add no motion: each block takes the page's one reveal.
+ */
+.sp-section {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  border-top: 1px solid var(--ic-line);
+}
+.sp-band {
+  background-color: var(--ic-paper-sunken);
+  border-top: 0;
+}
+.sp-eyebrow {
+  font-size: var(--text-body);
+  color: var(--ic-ink-600);
+}
+.sp-title {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+}
+
+/*
+ * A scene of the product (`product-scenes.tsx`): a frame with a thin title
+ * bar, the sunken stage, and the scene on it, playing once as it comes into
+ * view. The stage carries the showcase's own measures, so its four scenes
+ * draw here exactly as they do on the front page.
+ */
+.sp-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.25rem 0.75rem;
+  font-size: var(--text-small);
+  color: var(--ic-ink-600);
+}
+.sp-frame-dots {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+.sp-frame-dots span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--ic-line-strong);
+}
+.sp-stage {
+  --showcase-gap: clamp(0.75rem, 1.4vw, 1rem);
+  --showcase-pad: clamp(1.25rem, 2.4vw, 2rem);
+  --showcase-tiny: 0.75rem;
+  display: grid;
+  margin: 0;
+  padding: clamp(0.75rem, 1.6vw, 1.25rem);
+  border-radius: var(--radius-panel);
+  background-color: var(--ic-paper-sunken);
+}
+.sp-stage-art {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-height: 18rem;
+  overflow: hidden;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--ic-line);
+  border-radius: var(--radius-panel);
+  background-color: var(--ic-paper-sunken);
+}
+.sp-replay {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-control);
+  font-size: var(--text-small);
+  color: var(--ic-ink-600);
+  transition: color var(--ic-fast) var(--ic-ease);
+}
+.sp-replay svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.sp-replay:focus-visible {
+  outline: 2px solid var(--ic-ink-900);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .sp-replay:hover {
+    color: var(--ic-ink-900);
+  }
+}
+
+/* The cards the new scenes are built from: the showcase's white card on a hairline. */
+.ps-card {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--ic-line-strong);
+  border-radius: var(--radius-panel);
+  background-color: var(--ic-paper);
+  font-size: var(--text-small);
+  color: var(--ic-ink-900);
+}
+.ps-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+.ps-mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-control);
+  background-color: var(--ic-ink-900);
+  color: var(--ic-paper);
+}
+.ps-mark svg {
+  width: 1rem;
+  height: 1rem;
+}
+.ps-muted {
+  color: var(--ic-ink-600);
+}
+.ps-note {
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--ic-line);
+  color: var(--ic-ink-600);
+}
+.ps-rows,
+.ps-candidates,
+.ps-config,
+.ps-thread,
+.ps-attachments {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ps-rows {
+  border: 1px solid var(--ic-line);
+  border-radius: var(--radius-control);
+}
+.ps-rows li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem 0.625rem;
+  padding: 0.5625rem 0.75rem;
+}
+.ps-rows li + li {
+  border-top: 1px solid var(--ic-line);
+}
+.ps-row-main {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.ps-source {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-width: 0;
+  font-size: 0.75rem;
+  color: var(--ic-ink-600);
+}
+.ps-source svg {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+.ps-source,
+.ps-rows .scene-item {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-cost {
+  font-weight: 500;
+}
+.ps-more {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ic-ink-600);
+}
+.ps-more svg {
+  width: 1rem;
+  height: 1rem;
+}
+.ps-row-end {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* The counts: three figures counted up, and the share priced drawn as one bar. */
+.ps-count-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+}
+.ps-count-grid > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--radius-control);
+}
+.ps-count-grid dt {
+  color: var(--ic-ink-600);
+}
+.ps-count-grid dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1;
+}
+.ps-bar {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background-color: var(--ic-paper-sunken);
+}
+.ps-bar-fill {
+  display: block;
+  height: 100%;
+  width: calc(var(--share) * 100%);
+  background-color: var(--ic-ink-900);
+  transform-origin: left;
+}
+[data-scene='armed'] .ps-bar-fill {
+  transform: scaleX(0);
+}
+[data-scene='playing'] .ps-bar-fill {
+  animation: ps-grow 1200ms var(--glass-ease) 900ms both;
+}
+@keyframes ps-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* A document on the desk with Charlie's card laid over it. */
+.ps-layers {
+  display: grid;
+  grid-template-areas: 'stack';
+  align-items: end;
+  min-height: 20rem;
+}
+.ps-layers > * {
+  grid-area: stack;
+  min-width: 0;
+}
+.ps-doc {
+  align-self: start;
+  width: min(72%, 24rem);
+  transform: rotate(-1.5deg);
+}
+.ps-float {
+  position: relative;
+  z-index: 1;
+  justify-self: end;
+  margin-top: 6rem;
+  width: min(100%, 21rem);
+}
+.ps-fields {
+  display: grid;
+  margin: 0;
+}
+.ps-fields > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.4375rem;
+  border-top: 1px solid var(--ic-line);
+}
+.ps-fields dt {
+  color: var(--ic-ink-600);
+}
+.ps-fields dd {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-weight: 500;
+}
+.ps-tick svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.ps-candidates {
+  border: 1px solid var(--ic-line);
+  border-radius: var(--radius-control);
+}
+.ps-candidates li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+}
+.ps-candidates li + li {
+  border-top: 1px solid var(--ic-line);
+}
+.ps-part,
+.ps-fit {
+  font-weight: 500;
+}
+.ps-fit {
+  padding: 0.0625rem 0.375rem;
+  border: 1px solid var(--ic-ink-900);
+  border-radius: var(--radius-control);
+}
+
+/* Compare: today's thread and workbook; the configured product. */
+.ps-split-side {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.ps-thread {
+  gap: 0.375rem;
+}
+.ps-thread li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ic-line-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--ic-paper);
+  font-size: var(--text-small);
+  color: var(--ic-ink-900);
+}
+.ps-thread li:nth-child(2) {
+  margin-left: 0.75rem;
+}
+.ps-thread li:nth-child(3) {
+  margin-left: 1.5rem;
+}
+.ps-thread li:nth-child(4) {
+  margin-left: 2.25rem;
+}
+.ps-thread li span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-thread-icon {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.ps-grid {
+  overflow: hidden;
+  border: 1px solid var(--ic-line-strong);
+  border-radius: var(--radius-control);
+  background-color: var(--ic-paper);
+  font-size: 0.75rem;
+}
+.ps-grid-file {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--ic-line);
+  background-color: var(--ic-paper-sunken);
+  color: var(--ic-ink-600);
+}
+.ps-grid table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.ps-grid th,
+.ps-grid td {
+  overflow: hidden;
+  padding: 0.375rem 0.5rem;
+  border-right: 1px solid var(--ic-line);
+  border-bottom: 1px solid var(--ic-line);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: left;
+  color: var(--ic-ink-900);
+}
+.ps-grid th {
+  font-weight: 500;
+  color: var(--ic-ink-600);
+}
+.ps-grid th:first-child,
+.ps-grid td:first-child {
+  width: 2.75rem;
+}
+.ps-grid th:nth-child(3),
+.ps-grid td:nth-child(3) {
+  width: 4.75rem;
+}
+.ps-grid th:last-child,
+.ps-grid td:last-child {
+  width: 4.5rem;
+  border-right: 0;
+}
+.ps-empty {
+  background-color: var(--ic-paper-sunken);
+}
+.ps-config {
+  gap: 0.5rem;
+}
+.ps-config li {
+  display: grid;
+  grid-template-columns: 1.5rem 6.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+}
+.ps-config-number {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--ic-line-strong);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  color: var(--ic-ink-600);
+}
+.ps-config-label {
+  color: var(--ic-ink-600);
+}
+.ps-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.ps-option {
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ic-line-strong);
+  border-radius: var(--radius-control);
+  font-size: 0.75rem;
+  color: var(--ic-ink-600);
+}
+.ps-option[data-picked] {
+  border-color: var(--ic-ink-900);
+  background-color: var(--ic-ink-900);
+  color: var(--ic-paper);
+}
+.ps-attachments {
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+.ps-attachments li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4375rem 0.625rem;
+  border: 1px solid var(--ic-line);
+  border-radius: var(--radius-control);
+}
+.ps-attachments .file-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+/* An audience page's three scenes: the words beside the picture, alternating sides on a wide screen. */
+.sp-scene-list {
+  display: grid;
+  gap: clamp(4rem, 8vw, 6.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-scene {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+.sp-scene-copy {
+  display: grid;
+  gap: 1rem;
+  max-width: 30rem;
+}
+.sp-scene-title {
+  font-size: var(--text-heading);
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  color: var(--ic-ink-900);
+  text-wrap: balance;
+}
+.sp-scene-body {
+  font-size: var(--glass-lede);
+  line-height: 1.6;
+  color: var(--ic-ink-600);
+  text-wrap: pretty;
+}
+.sp-scene-art {
+  min-width: 0;
+}
+
+/* /how-it-works: the film's statements as a numbered list. */
+.sp-steps {
+  display: grid;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ic-ink-900);
+}
+.sp-step {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding-block: 1.125rem;
+  border-bottom: 1px solid var(--ic-line);
+}
+.sp-step-number {
+  font-size: var(--text-small);
+  color: var(--ic-ink-400);
+}
+.sp-step-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  color: var(--ic-ink-900);
+}
+
+/* A comparison: the same work done two ways, side by side, one line over each picture. */
+.sp-split {
+  display: grid;
+  gap: clamp(3rem, 5vw, 2.5rem);
+  align-items: start;
+}
+.sp-split-col {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.sp-split-copy {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ic-line-strong);
+}
+.sp-split-col[data-side='charlie'] .sp-split-copy {
+  border-top-color: var(--ic-ink-900);
+}
+.sp-split-label {
+  font-size: var(--text-heading);
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  color: var(--ic-ink-900);
+  text-wrap: balance;
+}
+.sp-split-line {
+  font-size: var(--glass-lede);
+  line-height: 1.55;
+  color: var(--ic-ink-600);
+  text-wrap: pretty;
+}
+
+/* How it works: the film's statements as stations on one rule, lit in turn. */
+.sp-stepper {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-stepper::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  bottom: 1rem;
+  left: 0.9375rem;
+  width: 1px;
+  background-color: var(--ic-ink-900);
+  transform-origin: top;
+}
+.sp-stepper[data-scene='armed']::before {
+  transform: scaleY(0);
+}
+.sp-stepper[data-scene='playing']::before {
+  animation: ps-draw-y 1900ms var(--glass-ease) both;
+}
+@keyframes ps-draw-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.sp-station {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+.sp-station-dot {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--ic-ink-900);
+  border-radius: 50%;
+  background-color: var(--ic-paper);
+  font-size: 0.75rem;
+  color: var(--ic-ink-900);
+}
+.sp-station-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ic-ink-900);
+}
+.sp-scene-number {
+  font-size: var(--text-small);
+  color: var(--ic-ink-400);
+}
+
+/* The front page's cards open on a glimpse of the work each desk sees first. */
+.audience-glimpse {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-bottom: 0.5rem;
+  padding: 0.875rem;
+  border-radius: var(--radius-control);
+  background-color: var(--ic-paper-sunken);
+  font-size: var(--text-small);
+  --showcase-tiny: 0.75rem;
+}
+.audience-glimpse-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.625rem;
+  min-width: 0;
+}
+.audience-glimpse-figure {
+  font-weight: 500;
+}
+.audience-glimpse-meta {
+  color: var(--ic-ink-400);
+}
+
+.sp-questions {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 5vw, 4.5rem);
+}
+.sp-questions-head {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+/* Who it is for, on the front page: three cards, each one link. */
+.audiences {
+  padding-block: clamp(5rem, 10vw, 8.5rem);
+  border-top: 1px solid var(--ic-line);
+}
+.audiences-side {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+.audiences-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  height: 100%;
+  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  border: 1px solid var(--ic-line-strong);
+  border-radius: var(--radius-panel);
+  background-color: var(--ic-paper);
+  color: var(--ic-ink-900);
+  text-decoration: none;
+  transition: border-color var(--ic-fast) var(--ic-ease),
+    background-color var(--ic-fast) var(--ic-ease);
+}
+.audience-card:focus-visible {
+  outline: 2px solid var(--ic-ink-900);
+  outline-offset: 3px;
+}
+.audience-name {
+  font-size: var(--text-small);
+  color: var(--ic-ink-600);
+}
+.audience-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.9vw, 1.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+.audience-line {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ic-ink-600);
+}
+.audience-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: var(--text-ui);
+  font-weight: 500;
+}
+.audience-more svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform var(--ic-fast) var(--ic-ease);
+}
+@media (hover: hover) {
+  .audience-card:hover {
+    border-color: var(--ic-ink-900);
+  }
+  .audience-card:hover .audience-more svg {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audience-card,
+  .audience-more svg {
+    transition: none;
+  }
+}
+
+/* The footer's map of the site: one column per menu, and the company last. */
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  font-size: var(--text-small);
+}
+.footer-column-label {
+  margin-bottom: 0.75rem;
+  color: var(--ic-ink-400);
+}
+.footer-column ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer-column a {
+  color: var(--ic-ink-900);
+  text-decoration: underline;
+  text-decoration-color: var(--ic-line-strong);
+  text-underline-offset: 0.3em;
+}
+@media (hover: hover) {
+  .footer-column a:hover {
+    text-decoration-color: var(--ic-ink-900);
+  }
+}
+
+@media (min-width: 48rem) {
+  .audiences-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .footer-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sp-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 48rem) {
+  .sp-stepper {
+    grid-template-columns: repeat(var(--stations), minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .sp-stepper::before {
+    top: 1rem;
+    right: 1rem;
+    bottom: auto;
+    left: 1rem;
+    width: auto;
+    height: 1px;
+    transform-origin: left;
+  }
+  .sp-stepper[data-scene='armed']::before {
+    transform: scaleX(0);
+  }
+  .sp-stepper[data-scene='playing']::before {
+    animation-name: ps-draw-x;
+  }
+  .sp-station {
+    grid-template-columns: none;
+    grid-template-rows: auto auto;
+    align-items: start;
+    gap: 0.875rem;
+  }
+  .sp-station-text {
+    font-size: clamp(0.9375rem, 1.15vw, 1.0625rem);
+  }
+}
+@keyframes ps-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-replay {
+    transition: none;
+  }
+}
+@media (min-width: 64rem) {
+  .sp-scene {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+  .sp-scene[data-flip='true'] {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .sp-scene[data-flip='true'] .sp-scene-copy {
+    order: 2;
+  }
+  .sp-questions {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+  }
+}

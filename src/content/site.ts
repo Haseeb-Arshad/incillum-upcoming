@@ -867,7 +867,7 @@ export const home = {
 
   title: seoCopy.title,
   description:
-    'Every request for quotation read, priced and checked the moment it lands, with the decisions left to a person. Request early access.',
+    'Charlie turns every request for quotation into a priced, sourced quote, and nothing leaves without your yes.',
 } as const
 
 /**
@@ -1906,6 +1906,501 @@ export const briefGate = {
  * the same places are one sheet behind a button that says *Menu*, so the
  * Product page is as easy to find on a phone as on a desk.
  */
+/**
+ * The pages behind the menus: how it works, who it is for, and how it sits
+ * beside the tools a quoting desk already has.
+ *
+ * Added on 8 December 2026, on the owner's choice to take the reference
+ * site's structure while keeping every rule in AGENTS.md: ink and paper, the
+ * two typefaces, no shadow, and nothing in §5. So these pages carry no figure
+ * of their own and tell no second story. Every product scene on them is a line
+ * of RFQ 8841 read from `home.matrix` or the showcase's approval, and every
+ * outward step is described with the approval it waits for.
+ *
+ * There is no integrations page and no list of tools. Which systems a desk
+ * uses is asked, not answered: `deskTools` says so in one line, as the front
+ * page's question about systems does.
+ */
+
+/** Which drawn scene of RFQ 8841 a block shows (`product-scenes.tsx`). */
+export type ProductSceneKey =
+  | 'pickup'
+  | 'sources'
+  | 'floor'
+  | 'approval'
+  | 'lines'
+  | 'counts'
+  | 'drawing'
+  | 'match'
+  | 'spreadsheet'
+  | 'charlie-sheet'
+  | 'configure'
+  | 'request'
+
+export interface PageQuestion {
+  key: string
+  question: string
+  answer: string
+}
+
+/** The one line that stands where an integrations page would. */
+export const deskTools = {
+  title: 'Tell us what your desk uses.',
+  body: 'The contact form asks which systems you quote from. Connections are set up with each team.',
+  action: 'Tell us about your desk',
+} as const
+
+/** The shared close of every page here: one invitation, to the contact memo. */
+export const pageClose = {
+  headline: 'Bring us one real request.',
+  body: 'Tell us the request that always arrives late, and the people who have to see it. We will show you where Charlie would stop.',
+  action: 'Tell us about the work',
+} as const
+
+/**
+ * /how-it-works — the four tabs that used to stand on the front page, and the
+ * film's statements written out.
+ *
+ * The tabs (`how-it-works.tsx`, words in `how`) walk RFQ 8841 through the
+ * night; the owner took them off the front page on 29 October 2026 because
+ * there they told the film's steps again, and the night appears once on the
+ * front page. Here they are the page's whole subject, so they are not a repeat.
+ */
+export const howPage = {
+  path: '/how-it-works',
+  title: 'How it works | Incillum',
+  description:
+    'How Charlie carries one request for quotation from the inbox to a priced, sourced quotation, and the four places it stops for a person.',
+  hero: {
+    eyebrow: 'How it works',
+    headline: 'From inbox to quotation, one request at a time.',
+    lede: 'What Charlie does with a request for quotation, in the order it does it, and where it stops for a person.',
+    primary: 'Request early access',
+    secondary: 'Meet Charlie',
+  },
+  steps: {
+    headline: 'The whole request, step by step.',
+    lede: 'What the film on the front page shows, one statement at a time.',
+  },
+  stages: [
+    {
+      key: 'reads',
+      title: 'Reads.',
+      body: 'The request is picked up the moment it lands, attachments and all.',
+      scene: 'pickup',
+    },
+    {
+      key: 'matches',
+      title: 'Matches.',
+      body: 'Every line is matched to a product you carry, and a part that fits three entries waits.',
+      scene: 'match',
+    },
+    {
+      key: 'cites',
+      title: 'Cites.',
+      body: 'Every figure keeps the document, the clause and the line it came from.',
+      scene: 'sources',
+    },
+    {
+      key: 'costs',
+      title: 'Costs.',
+      body: 'When a supplier price moves, the margin is worked out again against your floor.',
+      scene: 'floor',
+    },
+    {
+      key: 'asks',
+      title: 'Asks.',
+      body: 'What the request does not say is narrowed to one question for a person.',
+      scene: 'drawing',
+    },
+    {
+      key: 'sends',
+      title: 'Sends, on your yes.',
+      body: 'The quotation and every message are ready, and nothing leaves until a person approves.',
+      scene: 'approval',
+    },
+  ] satisfies ReadonlyArray<{ key: string; title: string; body: string; scene: ProductSceneKey }>,
+} as const
+
+/**
+ * Who it is for: three desks that quote for a living, each on one page laid
+ * out the same way (`audience-page.tsx`). The scenes are RFQ 8841's own lines,
+ * picked for the desk that would look at them first.
+ */
+export interface Audience {
+  key: 'sales-engineers' | 'purchasing' | 'quoting-desk'
+  path: string
+  title: string
+  description: string
+  /** The menu's and the card's name for the desk. */
+  name: string
+  /** The menu's one line, and the card's. */
+  line: string
+  headline: string
+  lede: string
+  scenes: ReadonlyArray<{ key: string; title: string; body: string; scene: ProductSceneKey }>
+  questions: ReadonlyArray<PageQuestion>
+}
+
+const sendsAnswer =
+  'Not by itself. It prepares the quotation and all the working behind it, and nothing goes to your customer until a person approves it.'
+const suppliersAnswer =
+  'Only with your approval. Charlie drafts a request for a firm price and lead time to the suppliers you have approved, and files each answer against the line it belongs to. Nothing is sent until a person approves it.'
+
+export const audiences: ReadonlyArray<Audience> = [
+  {
+    key: 'sales-engineers',
+    path: '/for/sales-engineers',
+    title: 'For sales engineers | Incillum',
+    description:
+      'Charlie reads the drawings and specifications that come with a request, matches every line to a product you carry, and holds what needs an engineer.',
+    name: 'Sales engineers',
+    line: 'Drawings read, parts matched, the hard lines held for you.',
+    headline: 'Quote the drawing, not the paperwork.',
+    lede: 'Charlie reads the drawings, specifications and part lists that arrive with a request, matches every line to a product you carry, and brings you only the lines that need an engineer.',
+    scenes: [
+      {
+        key: 'drawings',
+        title: 'Every drawing read before you open it.',
+        body: 'Parts, quantities, materials and revisions are read off the drawing pack and the request. What a drawing does not say is flagged, never filled in.',
+        scene: 'drawing',
+      },
+      {
+        key: 'matching',
+        title: 'Part numbers matched, ambiguity held.',
+        body: 'Each line is matched to your catalogue. Where a part number fits more than one entry, the line waits for you with the question narrowed to one thing.',
+        scene: 'match',
+      },
+      {
+        key: 'turnaround',
+        title: 'Your time goes on the hard lines.',
+        body: 'The lines that match cleanly are priced with their source attached, so the morning starts with the ones that need judgement.',
+        scene: 'counts',
+      },
+    ],
+    questions: [
+      {
+        key: 'drawings',
+        question: 'Does it read customer drawings?',
+        answer:
+          'Yes. It reads the drawing pack with the request, and every value it takes from a drawing keeps a link to the page it came from. A drawing that leaves something open is flagged, not guessed.',
+      },
+      {
+        key: 'matches',
+        question: 'What if a part matches more than one product?',
+        answer:
+          'The line is held. Charlie narrows it to the one difference that decides it, such as a tolerance, and the rest of the quotation carries on.',
+      },
+      { key: 'sends', question: 'Does it send quotations?', answer: sendsAnswer },
+    ],
+  },
+  {
+    key: 'purchasing',
+    path: '/for/purchasing',
+    title: 'For purchasing | Incillum',
+    description:
+      'Charlie keeps every supplier price attached to its line, works the margin out again when a price moves, and drafts requests for a firm price for your approval.',
+    name: 'Purchasing',
+    line: 'Supplier prices on file, requests drafted for your approval.',
+    headline: 'Every supplier asked, every price on file.',
+    lede: 'Charlie keeps each supplier price attached to the line it belongs to, works the margin out again when a price moves, and drafts the request for a firm price for you to approve.',
+    scenes: [
+      {
+        key: 'sources',
+        title: 'Every price keeps its page.',
+        body: 'A cost on a quotation always shows the price list, agreement or confirmation it came from, down to the page.',
+        scene: 'sources',
+      },
+      {
+        key: 'requests',
+        title: 'Requests drafted, sent on your yes.',
+        body: 'Charlie drafts a request for a firm price and lead time to the suppliers you have approved. Nothing is sent until a person approves it.',
+        scene: 'approval',
+      },
+      {
+        key: 'confirmations',
+        title: 'A moved price lands on its line.',
+        body: 'When a supplier answers, the cost and lead time are filed against the line they change, and the margin is worked out again.',
+        scene: 'floor',
+      },
+    ],
+    questions: [
+      { key: 'suppliers', question: 'Does it contact our suppliers?', answer: suppliersAnswer },
+      {
+        key: 'compare',
+        question: 'What if two suppliers quote the same part?',
+        answer:
+          'Charlie compares the quotations for coverage, quantity and cost, and shows you the comparison with each figure linked to the reply it came from.',
+      },
+      {
+        key: 'which',
+        question: 'Which suppliers can it write to?',
+        answer:
+          'Only the ones you have approved, and only once a person approves the message.',
+      },
+    ],
+  },
+  {
+    key: 'quoting-desk',
+    path: '/for/quoting-desk',
+    title: 'For the quoting desk | Incillum',
+    description:
+      'Every request picked up as it lands, every line checked against your margin floor, and nothing sent without a person’s approval.',
+    name: 'Quoting desk',
+    line: 'The queue cleared, the floor checked, every send approved.',
+    headline: 'Clear the queue without lowering the bar.',
+    lede: 'Every request is picked up the moment it lands, every line is checked against your margin floor, and the desk spends its day on decisions rather than data entry.',
+    scenes: [
+      {
+        key: 'queue',
+        title: 'Every request picked up as it lands.',
+        body: 'No inbox to clear in the morning. Each request is read, matched and priced, and you see at once what is done and what needs a person.',
+        scene: 'pickup',
+      },
+      {
+        key: 'floor',
+        title: 'The floor is checked on every line.',
+        body: 'When a cost moves, the margin is worked out again. A line under your floor is held for a decision, never argued down.',
+        scene: 'floor',
+      },
+      {
+        key: 'approval',
+        title: 'Nothing leaves without a yes.',
+        body: 'Quotations, supplier requests and team updates are prepared for review. Nothing goes out until the person with the authority approves it.',
+        scene: 'approval',
+      },
+    ],
+    questions: [
+      {
+        key: 'approves',
+        question: 'Who approves a quotation?',
+        answer:
+          'The people you name. Charlie shows them the decision, with the figure, the gap and the choice, and waits.',
+      },
+      {
+        key: 'floor',
+        question: 'Where does the margin floor come from?',
+        answer:
+          'From your own commercial terms, such as the framework agreement a customer is quoted under. Every line is checked against it, and a line below it waits for a person.',
+      },
+      { key: 'sends', question: 'Does it send quotations?', answer: sendsAnswer },
+    ],
+  },
+]
+
+/** The front page's section that leads to the three desks. */
+export const audienceSection = {
+  anchor: 'who',
+  headline: 'Who it’s for.',
+  lede: 'Three desks that quote for a living, and what changes for each.',
+  how: 'See how it works',
+  more: 'Read more',
+} as const
+
+/**
+ * Compare: how Charlie sits beside a tool the desk already has, laid out the
+ * same way twice (`compare-page.tsx`). Fair to the tool, named by its kind
+ * and never by a brand, and ending on using both.
+ */
+export interface Comparison {
+  key: 'spreadsheets' | 'cpq'
+  path: string
+  title: string
+  description: string
+  name: string
+  line: string
+  headline: string
+  lede: string
+  /** The same work done two ways, side by side: a label and one line under each picture. */
+  split: {
+    tool: { label: string; line: string; scene: ProductSceneKey }
+    charlie: { label: string; line: string; scene: ProductSceneKey }
+  }
+  both: { headline: string; body: string }
+  questions: ReadonlyArray<PageQuestion>
+}
+
+export const comparisons: ReadonlyArray<Comparison> = [
+  {
+    key: 'spreadsheets',
+    path: '/compare/spreadsheets',
+    title: 'Charlie and spreadsheets | Incillum',
+    description:
+      'Spreadsheets and email do the arithmetic and carry the quotation. Charlie reads the request, links every figure to its source and checks the margin.',
+    name: 'Spreadsheets and email',
+    line: 'What a workbook does well, and what Charlie adds to it.',
+    headline: 'Spreadsheets add up. Charlie checks the sources.',
+    lede: 'Most quotations are built in a workbook and sent by email, and for good reason. Charlie keeps the workbook and adds what it cannot do by itself.',
+    split: {
+      tool: {
+        label: 'Today: a thread and a workbook',
+        line: 'Last month’s cost is still in the workbook, and no cell says where it came from.',
+        scene: 'spreadsheet',
+      },
+      charlie: {
+        label: 'With Charlie: one sourced sheet',
+        line: 'Every cost read from its page, the moved one caught, the open one held.',
+        scene: 'charlie-sheet',
+      },
+    },
+    both: {
+      headline: 'Use both.',
+      body: 'Charlie makes the quotation and its workbook from the same figures, so the desk keeps working in the format it knows, with the sources attached.',
+    },
+    questions: [
+      {
+        key: 'workbooks',
+        question: 'Do we have to stop using our workbooks?',
+        answer:
+          'No. Charlie makes a workbook with every quotation, so the figures stay in a format your team can open, check and change.',
+      },
+      {
+        key: 'formula',
+        question: 'What does Charlie do that a formula cannot?',
+        answer:
+          'It reads. A formula works on the figures someone typed in; Charlie finds them in the request, the drawings, the price lists and the supplier replies, and keeps the link to each.',
+      },
+      {
+        key: 'email',
+        question: 'What happens to the email?',
+        answer:
+          'Requests still arrive by email. Charlie picks each one up as it lands, and anything going out waits for a person to approve it.',
+      },
+    ],
+  },
+  {
+    key: 'cpq',
+    path: '/compare/cpq',
+    title: 'Charlie and CPQ | Incillum',
+    description:
+      'Configure, price, quote software is built for products sold from rules. Charlie reads the requests that arrive as documents, and checks every figure against its source.',
+    name: 'CPQ software',
+    line: 'Where configure, price, quote tools fit, and where Charlie does.',
+    headline: 'CPQ configures. Charlie reads the request.',
+    lede: 'Configure, price, quote software is built for products you sell from known options and list prices. Charlie is built for the request that arrives as a PDF, a drawing pack and a deadline.',
+    split: {
+      tool: {
+        label: 'CPQ: a product built from known options',
+        line: 'Quick and consistent when the product is on the list.',
+        scene: 'configure',
+      },
+      charlie: {
+        label: 'Charlie: the request as it arrives',
+        line: 'Read into lines, with every part matched, before anything is priced.',
+        scene: 'request',
+      },
+    },
+    both: {
+      headline: 'Use both.',
+      body: 'They answer different questions. CPQ settles what a configured product costs. Charlie settles what an incoming request is asking for, where each figure comes from and whether the margin holds. The decision stays with a person either way.',
+    },
+    questions: [
+      {
+        key: 'replace',
+        question: 'Does Charlie replace our CPQ?',
+        answer:
+          'No. CPQ is for the products you configure and price from rules. Charlie works on the requests that arrive as documents and need reading before anything can be priced.',
+      },
+      {
+        key: 'systems',
+        question: 'Does it connect to the systems we use?',
+        answer:
+          'Tell us which ones you use; the contact form asks. Connections are set up with each team.',
+      },
+      {
+        key: 'suits',
+        question: 'Which requests suit Charlie best?',
+        answer:
+          'Requests with many lines, attachments to read, supplier costs to confirm and a margin somebody has to sign off.',
+      },
+    ],
+  },
+]
+
+/**
+ * The drawn scenes' own words (`product-scenes.tsx`): the frame's title bar,
+ * what each picture shows in a sentence for a screen reader, and the labels
+ * the new scenes need. Every value in them is read from the documents, the
+ * matrix and the evidence; nothing here is a figure.
+ */
+export const productScenes = {
+  replay: 'Play again',
+  pickup: {
+    bar: 'Inbox · RFQ 8841',
+    alt: 'The request arrives by email with two attachments, and Charlie reads it, matches twenty lines, checks every price and holds two lines for a person.',
+  },
+  sources: {
+    bar: 'Sources · RFQ 8841',
+    alt: 'Six documents behind one quotation; the agreed rate for the machined bracket is traced back to clause B.6 of the framework agreement and highlighted there.',
+  },
+  floor: {
+    bar: 'Line 14 · margin',
+    alt: 'A supplier confirmation raises the unit cost on line 14; its margin falls through the commercial floor, and the line is held for a decision.',
+  },
+  approval: {
+    bar: 'Ready for review',
+    alt: 'The quotation, workbook and cover letter are ready; the supplier request, team update and call wait for approval until a person approves and they are sent.',
+  },
+  lines: {
+    bar: 'RFQ 8841 · lines',
+    alt: 'The request’s lines fill in one by one, each with the document it was priced from; two are held for review.',
+  },
+  counts: {
+    bar: 'RFQ 8841 · status',
+    alt: 'Twenty lines read, eighteen priced and two held for a person.',
+    read: 'Lines read',
+    note: 'The two held lines wait for an engineer; the rest are ready to review.',
+  },
+  drawing: {
+    bar: 'Drawing pack · line 11',
+    alt: 'The customer drawing for the sensor mount is read into line 11; its number, material and holes are taken from it, and the empty revision cell holds the line.',
+    line: 'Line',
+    number: 'Drawing',
+    material: 'Material',
+    holes: 'Holes',
+  },
+  match: {
+    bar: 'Catalogue · line 04',
+    alt: 'Line 04 matches three catalogue entries that differ only in tolerance, so no entry is chosen and the line waits for a person.',
+    candidates: 'Three entries match on',
+  },
+  spreadsheet: {
+    bar: 'Today',
+    alt: 'The request in a thread of replies and forwards, and a workbook whose cost for line 14 is still the old price list’s, with an empty source column.',
+    thread: [
+      'RFQ 8841, framework agreement',
+      'Re: RFQ 8841, drawings attached',
+      'Fwd: supplier price list',
+      'Re: Re: lead time on the flanged housing?',
+    ],
+    file: 'rfq-8841-working.xlsx',
+    columns: { line: 'Line', item: 'Item', cost: 'Unit cost', source: 'Source' },
+    workbook: 'Workbook made from the same figures',
+  },
+  'charlie-sheet': {
+    bar: 'With Charlie',
+    alt: 'The same lines with Charlie: each cost read from its document, line 14 updated from the supplier confirmation and marked as moved, and line 04 held.',
+  },
+  configure: {
+    bar: 'CPQ',
+    alt: 'A product configured step by step from known options: a model, its options, a discount rule and a document.',
+    title: 'Configure a product',
+    steps: [
+      { label: 'Model', options: ['Standard', 'Heavy duty'] },
+      { label: 'Options', options: ['Coating', 'Seal kit'] },
+      { label: 'Discount rule', options: ['Volume', 'Contract'] },
+      { label: 'Document', options: ['Quotation'] },
+    ],
+    done: 'List price applied',
+  },
+  request: {
+    bar: 'With Charlie',
+    alt: 'The request for quotation arrives with a PDF and a drawing pack, and is read into lines, each matched or held.',
+  },
+} as const satisfies Record<ProductSceneKey, { bar: string; alt: string; [label: string]: unknown }> & {
+  replay: string
+}
+
 export interface MenuItem {
   href: string
   title: string
@@ -1924,7 +2419,30 @@ export const menu = {
           title: 'Charlie',
           line: 'The agent that carries a quotation from the request to a decision.',
         },
+        {
+          href: howPage.path,
+          title: 'How it works',
+          line: 'One request, from the inbox to a quotation.',
+        },
       ],
+    },
+    {
+      key: 'solutions',
+      label: 'Solutions',
+      items: audiences.map((audience) => ({
+        href: audience.path,
+        title: audience.name,
+        line: audience.line,
+      })),
+    },
+    {
+      key: 'compare',
+      label: 'Compare',
+      items: comparisons.map((comparison) => ({
+        href: comparison.path,
+        title: comparison.name,
+        line: comparison.line,
+      })),
     },
   ] satisfies ReadonlyArray<{
     key: string
@@ -1933,6 +2451,9 @@ export const menu = {
   }>,
   /** Plain links beside the menus. */
   links: [{ href: '/contact', title: 'Contact' }],
+  /** The footer's column for the links above, and the footer's map's name. */
+  company: 'Company',
+  footer: 'Site',
   cta: 'Request early access',
   /** What the button says where the bar has no room for the whole of it. */
   ctaShort: 'Early access',

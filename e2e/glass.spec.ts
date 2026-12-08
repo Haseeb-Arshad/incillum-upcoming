@@ -1275,7 +1275,9 @@ test('on a phone the Menu button opens one sheet with the Product page in it', a
   // The desktop menus have no room, so the bar says so with a button, in words.
   await expect(button).toBeVisible()
   await expect(button).toHaveText('Menu')
-  await expect(banner.locator('.site-menu-button')).toBeHidden()
+  for (const menuButton of await banner.locator('.site-menu-button').all()) {
+    await expect(menuButton).toBeHidden()
+  }
   await expect(sheet).toBeHidden()
   // The button is still the bar's own, in its short form, and still named in full.
   await expect(banner.getByRole('link', { name: 'Request early access' })).toHaveText(

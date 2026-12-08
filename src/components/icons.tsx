@@ -28,6 +28,7 @@ import {
   PhoneCall,
   Play,
   Plug,
+  RotateCcw,
   ScanSearch,
   ScanText,
   ScrollText,
@@ -116,6 +117,7 @@ export const showcaseIcons = {
   never: X,
   people: Users,
   onward: ArrowRight,
+  replay: RotateCcw,
 } satisfies Record<string, LucideIcon>
 
 /** The page's own furniture: the way back to the top. */

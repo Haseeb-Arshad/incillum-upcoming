@@ -14,8 +14,14 @@ import { Route as BriefRouteImport } from './routes/brief'
 import { Route as CharlieRouteImport } from './routes/charlie'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GlassRouteImport } from './routes/glass'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as CompareCpqRouteImport } from './routes/compare.cpq'
+import { Route as CompareSpreadsheetsRouteImport } from './routes/compare.spreadsheets'
+import { Route as ForPurchasingRouteImport } from './routes/for.purchasing'
+import { Route as ForQuotingDeskRouteImport } from './routes/for.quoting-desk'
+import { Route as ForSalesEngineersRouteImport } from './routes/for.sales-engineers'
 import { Route as LabParticlesRouteImport } from './routes/lab.particles'
 import { Route as LabTrustRouteImport } from './routes/lab.trust'
 import { Route as WorkJanusRouteImport } from './routes/work.janus'
@@ -45,6 +51,11 @@ const GlassRoute = GlassRouteImport.update({
   path: '/glass',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
   id: '/robots.txt',
   path: '/robots.txt',
@@ -53,6 +64,31 @@ const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareCpqRoute = CompareCpqRouteImport.update({
+  id: '/compare/cpq',
+  path: '/compare/cpq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareSpreadsheetsRoute = CompareSpreadsheetsRouteImport.update({
+  id: '/compare/spreadsheets',
+  path: '/compare/spreadsheets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForPurchasingRoute = ForPurchasingRouteImport.update({
+  id: '/for/purchasing',
+  path: '/for/purchasing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForQuotingDeskRoute = ForQuotingDeskRouteImport.update({
+  id: '/for/quoting-desk',
+  path: '/for/quoting-desk',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForSalesEngineersRoute = ForSalesEngineersRouteImport.update({
+  id: '/for/sales-engineers',
+  path: '/for/sales-engineers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LabParticlesRoute = LabParticlesRouteImport.update({
@@ -77,8 +113,14 @@ export interface FileRoutesByFullPath {
   '/charlie': typeof CharlieRoute
   '/contact': typeof ContactRoute
   '/glass': typeof GlassRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/compare/cpq': typeof CompareCpqRoute
+  '/compare/spreadsheets': typeof CompareSpreadsheetsRoute
+  '/for/purchasing': typeof ForPurchasingRoute
+  '/for/quoting-desk': typeof ForQuotingDeskRoute
+  '/for/sales-engineers': typeof ForSalesEngineersRoute
   '/lab/particles': typeof LabParticlesRoute
   '/lab/trust': typeof LabTrustRoute
   '/work/janus': typeof WorkJanusRoute
@@ -89,8 +131,14 @@ export interface FileRoutesByTo {
   '/charlie': typeof CharlieRoute
   '/contact': typeof ContactRoute
   '/glass': typeof GlassRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/compare/cpq': typeof CompareCpqRoute
+  '/compare/spreadsheets': typeof CompareSpreadsheetsRoute
+  '/for/purchasing': typeof ForPurchasingRoute
+  '/for/quoting-desk': typeof ForQuotingDeskRoute
+  '/for/sales-engineers': typeof ForSalesEngineersRoute
   '/lab/particles': typeof LabParticlesRoute
   '/lab/trust': typeof LabTrustRoute
   '/work/janus': typeof WorkJanusRoute
@@ -102,8 +150,14 @@ export interface FileRoutesById {
   '/charlie': typeof CharlieRoute
   '/contact': typeof ContactRoute
   '/glass': typeof GlassRoute
+  '/how-it-works': typeof HowItWorksRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/compare/cpq': typeof CompareCpqRoute
+  '/compare/spreadsheets': typeof CompareSpreadsheetsRoute
+  '/for/purchasing': typeof ForPurchasingRoute
+  '/for/quoting-desk': typeof ForQuotingDeskRoute
+  '/for/sales-engineers': typeof ForSalesEngineersRoute
   '/lab/particles': typeof LabParticlesRoute
   '/lab/trust': typeof LabTrustRoute
   '/work/janus': typeof WorkJanusRoute
@@ -116,8 +170,14 @@ export interface FileRouteTypes {
     | '/charlie'
     | '/contact'
     | '/glass'
+    | '/how-it-works'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/compare/cpq'
+    | '/compare/spreadsheets'
+    | '/for/purchasing'
+    | '/for/quoting-desk'
+    | '/for/sales-engineers'
     | '/lab/particles'
     | '/lab/trust'
     | '/work/janus'
@@ -128,8 +188,14 @@ export interface FileRouteTypes {
     | '/charlie'
     | '/contact'
     | '/glass'
+    | '/how-it-works'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/compare/cpq'
+    | '/compare/spreadsheets'
+    | '/for/purchasing'
+    | '/for/quoting-desk'
+    | '/for/sales-engineers'
     | '/lab/particles'
     | '/lab/trust'
     | '/work/janus'
@@ -140,8 +206,14 @@ export interface FileRouteTypes {
     | '/charlie'
     | '/contact'
     | '/glass'
+    | '/how-it-works'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/compare/cpq'
+    | '/compare/spreadsheets'
+    | '/for/purchasing'
+    | '/for/quoting-desk'
+    | '/for/sales-engineers'
     | '/lab/particles'
     | '/lab/trust'
     | '/work/janus'
@@ -153,8 +225,14 @@ export interface RootRouteChildren {
   CharlieRoute: typeof CharlieRoute
   ContactRoute: typeof ContactRoute
   GlassRoute: typeof GlassRoute
+  HowItWorksRoute: typeof HowItWorksRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  CompareCpqRoute: typeof CompareCpqRoute
+  CompareSpreadsheetsRoute: typeof CompareSpreadsheetsRoute
+  ForPurchasingRoute: typeof ForPurchasingRoute
+  ForQuotingDeskRoute: typeof ForQuotingDeskRoute
+  ForSalesEngineersRoute: typeof ForSalesEngineersRoute
   LabParticlesRoute: typeof LabParticlesRoute
   LabTrustRoute: typeof LabTrustRoute
   WorkJanusRoute: typeof WorkJanusRoute
@@ -197,6 +275,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlassRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robots.txt': {
       id: '/robots.txt'
       path: '/robots.txt'
@@ -209,6 +294,41 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/cpq': {
+      id: '/compare/cpq'
+      path: '/compare/cpq'
+      fullPath: '/compare/cpq'
+      preLoaderRoute: typeof CompareCpqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare/spreadsheets': {
+      id: '/compare/spreadsheets'
+      path: '/compare/spreadsheets'
+      fullPath: '/compare/spreadsheets'
+      preLoaderRoute: typeof CompareSpreadsheetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for/purchasing': {
+      id: '/for/purchasing'
+      path: '/for/purchasing'
+      fullPath: '/for/purchasing'
+      preLoaderRoute: typeof ForPurchasingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for/quoting-desk': {
+      id: '/for/quoting-desk'
+      path: '/for/quoting-desk'
+      fullPath: '/for/quoting-desk'
+      preLoaderRoute: typeof ForQuotingDeskRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/for/sales-engineers': {
+      id: '/for/sales-engineers'
+      path: '/for/sales-engineers'
+      fullPath: '/for/sales-engineers'
+      preLoaderRoute: typeof ForSalesEngineersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lab/particles': {
@@ -241,8 +361,14 @@ const rootRouteChildren: RootRouteChildren = {
   CharlieRoute: CharlieRoute,
   ContactRoute: ContactRoute,
   GlassRoute: GlassRoute,
+  HowItWorksRoute: HowItWorksRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  CompareCpqRoute: CompareCpqRoute,
+  CompareSpreadsheetsRoute: CompareSpreadsheetsRoute,
+  ForPurchasingRoute: ForPurchasingRoute,
+  ForQuotingDeskRoute: ForQuotingDeskRoute,
+  ForSalesEngineersRoute: ForSalesEngineersRoute,
   LabParticlesRoute: LabParticlesRoute,
   LabTrustRoute: LabTrustRoute,
   WorkJanusRoute: WorkJanusRoute,

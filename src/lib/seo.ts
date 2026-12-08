@@ -114,6 +114,12 @@ export function seoTags(page: PageSeo = {}) {
 export const sitePages = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/charlie', changefreq: 'monthly', priority: '0.8' },
+  { path: '/how-it-works', changefreq: 'monthly', priority: '0.8' },
+  { path: '/for/sales-engineers', changefreq: 'monthly', priority: '0.7' },
+  { path: '/for/purchasing', changefreq: 'monthly', priority: '0.7' },
+  { path: '/for/quoting-desk', changefreq: 'monthly', priority: '0.7' },
+  { path: '/compare/spreadsheets', changefreq: 'monthly', priority: '0.6' },
+  { path: '/compare/cpq', changefreq: 'monthly', priority: '0.6' },
   { path: '/contact', changefreq: 'monthly', priority: '0.6' },
   { path: '/work/janus', changefreq: 'yearly', priority: '0.4' },
 ] as const

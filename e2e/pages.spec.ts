@@ -12,7 +12,7 @@ import type { Page } from '@playwright/test'
  * there, and nothing under the film says those steps again; under it Charlie is
  * shown as an agent (a channel, who it talks to, where it stops), with no
  * state labels, and every outward step described with the approval it waits
- * for; no certification is named; the masthead has one menu, Product, and a link to the contact memo; the menu
+ * for; no certification is named; the masthead has three menus, Product, Solutions and Compare, and a link to the contact memo; the menu
  * opens by pointer and by keyboard, closes on Escape, and every item lands
  * somewhere real. There is no security page.
  */
@@ -148,20 +148,87 @@ test('Charlie is in the sitemap and the front page links to it; there is no secu
   await expect(page.locator('a[href="/security"]')).toHaveCount(0)
 })
 
-test('the masthead has one menu, Product, with Charlie in it, and a link to the memo', async ({
+const menuPages = [
+  '/charlie',
+  '/how-it-works',
+  '/for/sales-engineers',
+  '/for/purchasing',
+  '/for/quoting-desk',
+  '/compare/spreadsheets',
+  '/compare/cpq',
+]
+
+test('the masthead has three menus, Product, Solutions and Compare, and a link to the memo', async ({
   page,
   request,
 }) => {
   await open(page, '/')
-  await expect(page.locator('.site-menu-button')).toHaveText(['Product'])
+  await expect(page.locator('.site-menu-button')).toHaveText([
+    'Product',
+    'Solutions',
+    'Compare',
+  ])
   const hrefs = await page
     .locator('.site-menu-item')
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
-  expect(hrefs).toEqual(['/charlie'])
+  expect(hrefs).toEqual(menuPages)
   await expect(page.locator('.site-menu-link')).toHaveText(['Contact'])
-  for (const href of ['/charlie', '/contact']) {
+  for (const href of [...menuPages, '/contact']) {
     expect((await request.get(href)).status(), href).toBe(200)
   }
+})
+
+test('every page behind the menus: its own chrome, in the sitemap, no overflow, no claim, no colour', async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  for (const path of menuPages.slice(1)) {
+    expect(sitemap, path).toContain(`${path}</loc>`)
+    await open(page, path)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    await expect(page.getByRole('banner')).toHaveCount(1)
+    await expect(page.getByRole('contentinfo')).toHaveCount(1)
+    await expect(page.locator('[data-inverted]')).toHaveCount(0)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      new RegExp(`${path}$`),
+    )
+    await expect(page).toHaveTitle(/ \| Incillum$/)
+    expect(await noOverflow(page), path).toBe(true)
+    // The footer maps the site in four columns, read from the menus.
+    await expect(page.locator('.footer-column')).toHaveCount(4)
+    const body = page.locator('body')
+    await expect(body).not.toContainText(
+      /trusted by|customers include|testimonial|SOC 2|ISO\/IEC|GDPR|stay with the work|integrat/i,
+    )
+    // Ink and paper: no text on these pages takes the signal, and none is set in capitals.
+    const stray = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('body *')].filter((element) => {
+          const style = getComputedStyle(element)
+          const text = element.textContent?.trim()
+          return (
+            text &&
+            (style.textTransform === 'uppercase' ||
+              ['rgb(154, 85, 24)', 'rgb(228, 160, 70)'].includes(style.color))
+          )
+        }).length,
+    )
+    expect(stray, path).toBe(0)
+  }
+})
+
+test('the front page leads to the three desks and to how it works', async ({ page }) => {
+  await open(page, '/')
+  const who = page.locator('#who')
+  await expect(who.locator('.audience-card')).toHaveCount(3)
+  const hrefs = await who
+    .locator('.audience-card')
+    .evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+  expect(hrefs).toEqual(['/for/sales-engineers', '/for/purchasing', '/for/quoting-desk'])
+  await expect(who.locator('a[href="/how-it-works"]')).toHaveCount(1)
+  await expect(page.locator('.footer-column')).toHaveCount(4)
 })
 
 test('the menu opens from the keyboard, moves with the arrows and closes on Escape', async ({
@@ -174,9 +241,11 @@ test('the menu opens from the keyboard, moves with the arrows and closes on Esca
   await button.focus()
   await page.keyboard.press('ArrowDown')
   await expect(button).toHaveAttribute('aria-expanded', 'true')
-  const charlie = page.locator('.site-menu-item').filter({ hasText: 'Charlie' })
+  const charlie = page.locator('.site-menu-item[href="/charlie"]')
   await expect(charlie).toBeFocused()
-  // One item: the arrows wrap onto it.
+  // Two items: the arrows move down, then wrap back onto the first.
+  await page.keyboard.press('ArrowDown')
+  await expect(page.locator('.site-menu-item[href="/how-it-works"]')).toBeFocused()
   await page.keyboard.press('ArrowDown')
   await expect(charlie).toBeFocused()
   await page.keyboard.press('Escape')
@@ -192,9 +261,51 @@ test('the menu opens on hover where a pointer hovers, and closes when it leaves'
   test.skip(!(await button.isVisible()), 'the menus show from a laptop’s width')
   await button.hover()
   await expect(button).toHaveAttribute('aria-expanded', 'true')
-  await expect(
-    page.locator('.site-menu-item').filter({ hasText: 'Charlie' }),
-  ).toBeVisible()
+  await expect(page.locator('.site-menu-item[href="/charlie"]')).toBeVisible()
   await page.mouse.move(10, 600)
   await expect(button).toHaveAttribute('aria-expanded', 'false')
+})
+
+test('the pages behind the menus show the work: scenes that play once in view, and again on request', async ({
+  page,
+}) => {
+  for (const [path, count] of [
+    ['/how-it-works', 6],
+    ['/for/sales-engineers', 3],
+    ['/for/purchasing', 3],
+    ['/for/quoting-desk', 3],
+    ['/compare/spreadsheets', 2],
+    ['/compare/cpq', 2],
+  ] as const) {
+    await open(page, path)
+    const stages = page.locator('.sp-stage-art')
+    await expect(stages, path).toHaveCount(count)
+    // Every picture says what it shows, and no list stands in for it.
+    for (const label of await stages.evaluateAll((all) =>
+      all.map((stage) => stage.getAttribute('aria-label') ?? ''),
+    )) {
+      expect(label.length, path).toBeGreaterThan(20)
+    }
+    await expect(page.locator('.agent-limit-items, .sp-columns')).toHaveCount(0)
+  }
+
+  // Armed until it is seen, then played once; Play again runs it from its first frame.
+  await open(page, '/compare/spreadsheets')
+  const stage = page.locator('.sp-stage-art').nth(1)
+  await stage.scrollIntoViewIfNeeded()
+  await expect(stage).toHaveAttribute('data-scene', 'playing')
+  await page.locator('.sp-replay').nth(1).click()
+  await expect(page.locator('.sp-stage-art').nth(1)).toHaveAttribute(
+    'data-scene',
+    'playing',
+  )
+})
+
+test('under reduced motion every scene is its last frame, with nothing to replay', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page, '/for/purchasing')
+  await expect(page.locator('.sp-stage-art[data-scene="still"]')).toHaveCount(3)
+  await expect(page.locator('.sp-replay')).toHaveCount(0)
 })

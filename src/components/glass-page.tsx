@@ -9,8 +9,10 @@ import {
 
 import type { ReactNode } from 'react'
 
+import { AudienceCards } from '#/components/audience-cards.tsx'
 import { BackToTop, FooterWordmark } from '#/components/footer-wordmark.tsx'
 import { AnalyticsSettingsButton } from '#/components/analytics-consent.tsx'
+import { FooterColumns } from '#/components/footer-columns.tsx'
 import { GlassField } from '#/components/glass-field.tsx'
 import { GlassHandover } from '#/components/glass-handover.tsx'
 import { Case } from '#/components/case.tsx'
@@ -354,6 +356,7 @@ export function GlassPage() {
       <div className="desk glass-acts">
         <Case />
         <Showcase />
+        <AudienceCards />
         <Trust />
         <Questions />
       </div>
@@ -430,6 +433,7 @@ function Close() {
             `brand.motto`.
           */}
           <p className="glass-motto">{brand.motto}</p>
+          <FooterColumns />
           <nav aria-label="Sections" className="glass-footer-nav">
             <a href="#odds">{glass.nav.how}</a>
             <a href={`#${trust.anchor}`}>{glass.nav.trust}</a>
